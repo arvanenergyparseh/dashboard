@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARVAN ENERGY PARSEH | Global Commodity & Deal Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js & Globe.gl -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.32.1/dist/globe.gl.min.js"></script>
+
+  <!-- Firebase Compat SDK (Realtime Database) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <style>
+    :root {
+      --bg-base: #F4F6F9;
+      --bg-surface: #FFFFFF;
+      --bg-glass: rgba(255, 255, 255, 0.88);
+      --bg-subtle: #F8FAFC;
+      --navy-primary: #0F172A;
+      --navy-secondary: #1E293B;
+      --text-muted: #64748B;
+      --gold-accent: #B48A3E;
+      --gold-light: #F7F1E3;
+      --gold-border: rgba(180, 138, 62, 0.35);
+      --border-hairline: #E2E8F0;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --purple: #7C3AED;
+      --purple-bg: #F5F3FF;
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-float: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #FFFFFF 0%, #F1F5F9 60%, #E8EEF5 100%);
+      color: var(--navy-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ================= SECURITY GATE ================= */
+    #pinGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 55%, #E2E8F0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #pinGate.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-float);
+      border-radius: 22px;
+      padding: 40px 34px;
+      width: 100%;
+      max-width: 410px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gate-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0F172A, #B48A3E, #0F172A);
+    }
+
+    .gate-logo {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--gold-border);
+      margin: 0 auto 16px;
+      box-shadow: 0 6px 18px rgba(180, 138, 62, 0.18);
+    }
+
+    .gate-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--navy-primary);
+      margin-bottom: 4px;
+    }
+
+    .gate-sub {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-accent);
+      font-weight: 600;
+      margin-bottom: 26px;
+    }
+
+    .pin-input {
+      width: 100%;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      letter-spacing: 0.35em;
+      text-align: center;
+      border: 1.5px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      color: var(--navy-primary);
+      outline: none;
+      transition: all 0.2s;
+      margin-bottom: 14px;
+    }
+
+    .pin-input:focus {
+      border-color: var(--gold-accent);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(180, 138, 62, 0.12);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border: 1px solid #0F172A;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #1E293B 0%, #B48A3E 160%);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    }
+
+    .gate-error {
+      color: var(--rose);
+      font-size: 0.8rem;
+      min-height: 20px;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 12px 24px;
+    }
+
+    .topbar-inner {
+      max-width: 1620px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      background: #fff;
+    }
+
+    .brand-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      color: var(--navy-primary);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-accent);
+      font-weight: 600;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .clock-pill {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--navy-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .clock-pill strong {
+      color: var(--gold-accent);
+      font-weight: 600;
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid rgba(5, 150, 105, 0.25);
+    }
+
+    .sync-badge.offline {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: rgba(217, 119, 6, 0.25);
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.55; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .container {
+      max-width: 1620px;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* ================= KPI METRICS ROW ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-border);
+    }
+
+    .kpi-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold-accent);
+    }
+
+    .kpi-card.emerald::after { background: var(--emerald); }
+    .kpi-card.blue::after { background: var(--blue); }
+    .kpi-card.navy::after { background: var(--navy-primary); }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .kpi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--navy-primary);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* ================= GLOBE & QUICK ENTRY SPLIT ================= */
+    .command-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-accent);
+    }
+
+    /* Globe Container */
+    .globe-wrapper {
+      position: relative;
+      width: 100%;
+      height: 430px;
+      background: radial-gradient(circle at center, #0F172A 0%, #060B16 100%);
+      overflow: hidden;
+      flex: 1;
+    }
+
+    #earthGlobe {
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #earthGlobe:active {
+      cursor: grabbing;
+    }
+
+    .globe-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+      z-index: 10;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-tag {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #F8FAFC;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      pointer-events: auto;
+    }
+
+    .hud-controls {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .hud-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--navy-primary);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .hud-btn:hover {
+      background: #FFFFFF;
+      color: var(--gold-accent);
+    }
+
+    .globe-legend {
+      position: absolute;
+      bottom: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 12px;
+      border-radius: 8px;
+      color: #E2E8F0;
+      font-size: 0.72rem;
+      z-index: 10;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legend-items {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    /* ================= NEW DEAL FORM ================= */
+    .form-body {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group.span-2 {
+      grid-column: span 2;
+    }
+
+    .field-group.span-3 {
+      grid-column: span 3;
+    }
+
+    .field-group label {
+      font-size: 0.71rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .control {
+      width: 100%;
+      padding: 9px 11px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.84rem;
+      color: var(--navy-primary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: all 0.18s;
+    }
+
+    .control:focus {
+      background: #FFFFFF;
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 3px rgba(180, 138, 62, 0.12);
+    }
+
+    .control:disabled {
+      background: #EEF2F6;
+      color: #94A3B8;
+      cursor: not-allowed;
+      font-style: italic;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #B48A3E 0%, #9A722C 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 18px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(180, 138, 62, 0.28);
+    }
+
+    /* ================= DEAL TABLE SECTION ================= */
+    .table-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 0.8rem;
+      background: var(--bg-subtle);
+      min-width: 210px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold-accent);
+      background: #FFFFFF;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1380px;
+      font-size: 0.82rem;
+    }
+
+    thead th {
+      background: #F8FAFC;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1.5px solid var(--border-hairline);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background 0.15s;
+    }
+
+    tbody tr:hover {
+      background: #FAFBFD;
+    }
+
+    tbody tr.active-route {
+      background: #FDFBF6;
+    }
+
+    td {
+      padding: 8px 8px;
+      vertical-align: middle;
+    }
+
+    .cell-input, .cell-select {
+      width: 100%;
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      font-family: inherit;
+      color: var(--navy-primary);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 5px;
+      transition: all 0.15s;
+    }
+
+    .cell-input:hover, .cell-select:hover {
+      border-color: var(--border-hairline);
+      background: #FFFFFF;
+    }
+
+    .cell-input:focus, .cell-select:focus {
+      border-color: var(--gold-accent);
+      background: #FFFFFF;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(180, 138, 62, 0.12);
+    }
+
+    .cell-input:disabled {
+      color: #94A3B8;
+      font-style: italic;
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+    }
+
+    /* Stage Pill Styling */
+    .stage-select {
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.04em;
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .stage-LOI, .stage-SCO\/FCO {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .stage-ICPO, .stage-SPA\/CI {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border-color: rgba(124, 58, 237, 0.25);
+    }
+
+    .stage-INSTRUMENT\/TT, .stage-INSPECTION, .stage-LOADING {
+      background: var(--amber-bg);
+      color: var(--amber);
+      border-color: rgba(217, 119, 6, 0.28);
+    }
+
+    .stage-COMPLETED {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border-color: rgba(5, 150, 105, 0.28);
+    }
+
+    .incoterm-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.75rem;
+      border-radius: 6px;
+      padding: 5px 7px;
+      background: var(--gold-light);
+      color: #8A6421;
+      border: 1px solid var(--gold-border);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border-hairline);
+      background: #FFFFFF;
+      color: var(--navy-secondary);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold-accent);
+      color: var(--gold-accent);
+    }
+
+    .icon-btn.del:hover {
+      border-color: var(--rose);
+      color: var(--rose);
+      background: var(--rose-bg);
+    }
+
+    /* ================= NOTES SECTION ================= */
+    .notes-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .notes-area {
+      width: 100%;
+      min-height: 135px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--navy-primary);
+      resize: vertical;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .notes-area:focus {
+      background: #FFFFFF;
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 0 3px rgba(180, 138, 62, 0.12);
+    }
+
+    .notes-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-primary);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-left: 4px solid var(--gold-accent);
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      transform: translateY(14px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 500;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1180px) {
+      .command-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+      .container {
+        padding: 14px 12px 36px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-body {
+        grid-template-columns: 1fr;
+      }
+      .field-group.span-2, .field-group.span-3 {
+        grid-column: span 1;
+      }
+      .globe-wrapper {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= PIN SECURITY GATE ================= -->
+  <div id="pinGate">
+    <div class="gate-card">
+      <img src="arvan.jpg" alt="Arvan Energy Parseh" class="gate-logo" onerror="this.src='https://placehold.co/120x120/0F172A/B48A3E?text=AEP'" />
+      <div class="gate-title">ARVAN ENERGY PARSEH</div>
+      <div class="gate-sub">Executive Business Desk</div>
+      <form id="pinForm">
+        <input type="password" id="pinInput" class="pin-input" placeholder="••••••••" maxlength="12" inputmode="numeric" autocomplete="off" autofocus />
+        <button type="submit" class="btn-primary">AUTHENTICATE TERMINAL</button>
+      </form>
+      <div id="gateError" class="gate-error"></div>
+    </div>
+  </div>
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-cluster">
+        <img src="arvan.jpg" alt="Arvan Energy Parseh" class="brand-logo" onerror="this.src='https://placehold.co/100x100/0F172A/B48A3E?text=AEP'" />
+        <div class="brand-text">
+          <h1>ARVAN ENERGY PARSEH</h1>
+          <span>Global Trade & Mandate Business Desk</span>
+        </div>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="clock-pill"><strong>THR</strong> <span id="clockTehran">--:--</span></div>
+        <div class="clock-pill"><strong>DXB</strong> <span id="clockDubai">--:--</span></div>
+        <div class="clock-pill"><strong>IST</strong> <span id="clockIST">--:--</span></div>
+        <div class="sync-badge" id="syncBadge">
+          <span class="pulse-dot"></span>
+          <span id="syncText">LIVE SYNC • FIREBASE</span>
+        </div>
+        <button class="hud-btn" onclick="lockDesk()" title="Lock Terminal">Lock</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN DASHBOARD ================= -->
+  <main class="container">
+
+    <!-- LIVE METRICS ROW -->
+    <section class="kpi-grid">
+      <div class="kpi-card navy">
+        <div class="kpi-label">Active Mandates <span>LIVE</span></div>
+        <div class="kpi-value" id="kpiActive">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">0 total logged deals</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-label">Expected Pipeline Commission <span>USD</span></div>
+        <div class="kpi-value" id="kpiPipelineComm">$0.00</div>
+        <div class="kpi-sub">Active deals in negotiation / transit</div>
+      </div>
+
+      <div class="kpi-card emerald">
+        <div class="kpi-label">Completed Commission <span>SETTLED</span></div>
+        <div class="kpi-value" id="kpiClosedComm">$0.00</div>
+        <div class="kpi-sub" id="kpiCompletedCount">0 deals completed</div>
+      </div>
+
+      <div class="kpi-card blue">
+        <div class="kpi-label">Execution / Loading Stage <span>ACTIVE</span></div>
+        <div class="kpi-value" id="kpiExecution">0</div>
+        <div class="kpi-sub">Instrument / Inspection / Loading</div>
+      </div>
+    </section>
+
+    <!-- 3D EARTH GLOBE + NEW DEAL ENTRY -->
+    <section class="command-grid">
+
+      <!-- LIVE DAY/NIGHT SATELLITE GLOBE -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="dot"></span> Global Maritime Telemetry (Live Solar Day/Night)</div>
+          <div class="hud-controls">
+            <button class="hud-btn" id="toggleSpinBtn" onclick="toggleGlobeSpin()">Pause Spin</button>
+            <button class="hud-btn" onclick="resetGlobeView()">Reset View</button>
+          </div>
+        </div>
+        <div class="globe-wrapper">
+          <div class="globe-hud-top">
+            <div class="hud-tag" id="solarUtcLabel">SOLAR SYNC: UTC --:--</div>
+            <div class="hud-tag" id="activePinsLabel">0 ACTIVE ROUTES</div>
+          </div>
+          <div id="earthGlobe"></div>
+          <div class="globe-legend">
+            <div class="legend-items">
+              <span><i class="legend-dot" style="background:#F59E0B;"></i>FOB / Origin Port</span>
+              <span><i class="legend-dot" style="background:#10B981;"></i>CIF / Discharge Port</span>
+              <span><i class="legend-dot" style="background:#38BDF8;"></i>CIF Maritime Arc</span>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#94A3B8;">Click any deal row to focus</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOG NEW DEAL -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title"><span class="dot"></span> Log New Trade Mandate</div>
+          <span style="font-size:0.74rem;color:var(--text-muted);">Auto-syncs across all devices</span>
+        </div>
+        <form id="newDealForm" class="form-body">
+          <div class="field-group">
+            <label>Date</label>
+            <input type="date" id="fDate" class="control" required />
+          </div>
+
+          <div class="field-group">
+            <label>Deal Number</label>
+            <input type="text" id="fDealNo" class="control mono" placeholder="AEP-2026-001" required />
+          </div>
+
+          <div class="field-group">
+            <label>Incoterm</label>
+            <select id="fIncoterm" class="control" onchange="handleFormIncotermChange()">
+              <option value="FOB">FOB (Origin Port)</option>
+              <option value="CIF">CIF (Origin → Dest)</option>
+              <option value="CFR">CFR (Origin → Dest)</option>
+              <option value="EXW">EXW (Ex-Works)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Commodity</label>
+            <select id="fCommodity" class="control" onchange="handleFormCommodityChange()">
+              <option value="Bitumen">Bitumen</option>
+              <option value="Polymer">Polymer</option>
+              <option value="Sulfur">Sulfur</option>
+              <option value="Urea">Urea</option>
+              <option value="Manual">Manual (Custom)</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="fCustomCommodityWrap" style="display:none;">
+            <label>Custom Commodity</label>
+            <input type="text" id="fCustomCommodity" class="control" placeholder="Type commodity..." />
+          </div>
+
+          <div class="field-group">
+            <label>Grade (Manual)</label>
+            <input type="text" id="fGrade" class="control" placeholder="e.g. VG-30, 60/70, N46" />
+          </div>
+
+          <div class="field-group">
+            <label>Current Stage</label>
+            <select id="fStage" class="control">
+              <option value="LOI">LOI</option>
+              <option value="SCO/FCO">SCO/FCO</option>
+              <option value="ICPO">ICPO</option>
+              <option value="SPA/CI">SPA/CI</option>
+              <option value="INSTRUMENT/TT">INSTRUMENT/TT</option>
+              <option value="INSPECTION">INSPECTION</option>
+              <option value="LOADING">LOADING</option>
+              <option value="COMPLETED">COMPLETED</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label>Supplier</label>
+            <input type="text" id="fSupplier" class="control" placeholder="Supplier / Refinery" />
+          </div>
+
+          <div class="field-group">
+            <label>Buyer</label>
+            <input type="text" id="fBuyer" class="control" placeholder="Buyer Company" />
+          </div>
+
+          <div class="field-group">
+            <label>Source (Origin / Country)</label>
+            <input type="text" id="fSource" class="control" placeholder="e.g. Iran, Oman, UAE" />
+          </div>
+
+          <div class="field-group">
+            <label id="fOriginLabel">Loading Port (FOB Where)</label>
+            <input type="text" id="fOriginPort" class="control" placeholder="e.g. Bandar Abbas, Jebel Ali" required />
+          </div>
+
+          <div class="field-group">
+            <label id="fDestLabel">Destination Port (CIF Where To)</label>
+            <input type="text" id="fDestPort" class="control" placeholder="N/A for FOB" disabled />
+          </div>
+
+          <div class="field-group">
+            <label>Expected Commission ($)</label>
+            <input type="number" step="0.01" id="fCommission" class="control mono" placeholder="0.00" />
+          </div>
+
+          <div class="field-group span-3" style="margin-top:4px;">
+            <button type="submit" class="btn-gold">+ ADD DEAL TO LIVE DESK</button>
+          </div>
+        </form>
+      </div>
+
+    </section>
+
+    <!-- MANUALLY EDITABLE DEAL DESK TABLE -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title"><span class="dot"></span> Live Editable Deal Register</div>
+        <div class="table-toolbar">
+          <input type="text" id="searchInput" class="search-input" placeholder="Filter by deal #, commodity, port, buyer..." oninput="renderDealsTable()" />
+          <select id="stageFilter" class="control" style="width:auto;padding:7px 10px;font-size:0.8rem;" onchange="renderDealsTable()">
+            <option value="ALL">All Stages</option>
+            <option value="LOI">LOI</option>
+            <option value="SCO/FCO">SCO/FCO</option>
+            <option value="ICPO">ICPO</option>
+            <option value="SPA/CI">SPA/CI</option>
+            <option value="INSTRUMENT/TT">INSTRUMENT/TT</option>
+            <option value="INSPECTION">INSPECTION</option>
+            <option value="LOADING">LOADING</option>
+            <option value="COMPLETED">COMPLETED</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:125px;">Date</th>
+              <th style="width:125px;">Deal #</th>
+              <th style="width:130px;">Commodity</th>
+              <th style="width:110px;">Grade</th>
+              <th style="width:135px;">Supplier</th>
+              <th style="width:135px;">Buyer</th>
+              <th style="width:110px;">Source</th>
+              <th style="width:92px;">Term</th>
+              <th style="width:135px;">From (Loading)</th>
+              <th style="width:135px;">To (Discharge)</th>
+              <th style="width:155px;">Current Stage</th>
+              <th style="width:125px;">Exp. Comm ($)</th>
+              <th style="width:82px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="dealsTableBody">
+            <tr>
+              <td colspan="13" style="text-align:center;padding:28px;color:var(--text-muted);">Connecting to Arvan Energy Parseh live database...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEDICATED NOTES & NOTICE BOARD -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title"><span class="dot"></span> Executive Operations & Deal Notes</div>
+        <button class="btn-gold" style="padding:7px 14px;font-size:0.78rem;" onclick="saveNotesNow()">Save Notes</button>
+      </div>
+      <div class="notes-body">
+        <textarea id="deskNotes" class="notes-area" placeholder="Enter live operational directives, LC/TT banking reminders, vessel laycan updates, or counterparty notes here... (Syncs automatically across all devices)"></textarea>
+        <div class="notes-footer">
+          <span id="notesStatus">Synced with Firebase Realtime Database</span>
+          <span>Auto-saves 800ms after typing</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* ================= 1. PIN ACCESS GATE ================= */
+    const ACCESS_PIN = '10101999';
+    const pinGate = document.getElementById('pinGate');
+    const pinForm = document.getElementById('pinForm');
+    const pinInput = document.getElementById('pinInput');
+    const gateError = document.getElementById('gateError');
+
+    if (sessionStorage.getItem('arvan_desk_auth') === 'true') {
+      pinGate.classList.add('unlocked');
+    }
+
+    pinForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (pinInput.value.trim() === ACCESS_PIN) {
+        sessionStorage.setItem('arvan_desk_auth', 'true');
+        pinGate.classList.add('unlocked');
+        pinInput.value = '';
+        gateError.textContent = '';
+      } else {
+        gateError.textContent = 'Invalid Access PIN. Please verify and retry.';
+        pinInput.value = '';
+        pinInput.focus();
+      }
+    });
+
+    function lockDesk() {
+      sessionStorage.removeItem('arvan_desk_auth');
+      pinGate.classList.remove('unlocked');
+      setTimeout(() => pinInput.focus(), 150);
+    }
+
+    /* ================= 2. MULTI-TIMEZONE CLOCKS ================= */
+    function updateClocks() {
+      const now = new Date();
+      const fmt = (tz) => new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+      }).format(now);
+
+      document.getElementById('clockTehran').textContent = fmt('Asia/Tehran');
+      document.getElementById('clockDubai').textContent = fmt('Asia/Dubai');
+      document.getElementById('clockIST').textContent = fmt('Asia/Kolkata');
+
+      const utcStr = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false
+      }).format(now);
+      document.getElementById('solarUtcLabel').textContent = `SOLAR SYNC: UTC ${utcStr}`;
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    /* ================= 3. FIREBASE REALTIME DB INIT ================= */
+    const firebaseConfig = {
+      databaseURL: "https://arvandashboard-default-rtdb.firebaseio.com/"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const dealsRef = db.ref('arvan_desk/deals');
+    const notesRef = db.ref('arvan_desk/notes');
+
+    let dealsMap = {};
+    let selectedDealId = null;
+
+    // Connection status listener
+    db.ref('.info/connected').on('value', (snap) => {
+      const badge = document.getElementById('syncBadge');
+      const text = document.getElementById('syncText');
+      if (snap.val() === true) {
+        badge.classList.remove('offline');
+        text.textContent = 'LIVE SYNC • FIREBASE';
+      } else {
+        badge.classList.add('offline');
+        text.textContent = 'RECONNECTING...';
+      }
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    /* ================= 4. FORM CONTROLS & INCOTERM LOGIC ================= */
+    document.getElementById('fDate').valueAsDate = new Date();
+
+    function handleFormCommodityChange() {
+      const val = document.getElementById('fCommodity').value;
+      const wrap = document.getElementById('fCustomCommodityWrap');
+      wrap.style.display = val === 'Manual' ? 'flex' : 'none';
+    }
+
+    function handleFormIncotermChange() {
+      const term = document.getElementById('fIncoterm').value;
+      const destInput = document.getElementById('fDestPort');
+      const originLabel = document.getElementById('fOriginLabel');
+      const destLabel = document.getElementById('fDestLabel');
+
+      if (term === 'FOB' || term === 'EXW') {
+        originLabel.textContent = term === 'FOB' ? 'Loading Port (FOB Where)' : 'Pickup Location (EXW)';
+        destLabel.textContent = 'Destination Port (Disabled)';
+        destInput.value = '';
+        destInput.placeholder = 'N/A for ' + term;
+        destInput.disabled = true;
+        destInput.required = false;
+      } else {
+        originLabel.textContent = `Origin Port (${term} From)`;
+        destLabel.textContent = `Destination Port (${term} To)`;
+        destInput.disabled = false;
+        destInput.placeholder = 'e.g. Mundra, Kandla, Mersin';
+        destInput.required = true;
+      }
+    }
+
+    document.getElementById('newDealForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const commSelect = document.getElementById('fCommodity').value;
+      const customComm = document.getElementById('fCustomCommodity').value.trim();
+      const finalCommodity = commSelect === 'Manual' ? (customComm || 'Custom Commodity') : commSelect;
+      const incoterm = document.getElementById('fIncoterm').value;
+
+      const payload = {
+        date: document.getElementById('fDate').value,
+        dealNo: document.getElementById('fDealNo').value.trim(),
+        commodity: finalCommodity,
+        grade: document.getElementById('fGrade').value.trim(),
+        supplier: document.getElementById('fSupplier').value.trim(),
+        buyer: document.getElementById('fBuyer').value.trim(),
+        source: document.getElementById('fSource').value.trim(),
+        incoterm: incoterm,
+        originPort: document.getElementById('fOriginPort').value.trim(),
+        destPort: (incoterm === 'FOB' || incoterm === 'EXW') ? '' : document.getElementById('fDestPort').value.trim(),
+        stage: document.getElementById('fStage').value,
+        commission: parseFloat(document.getElementById('fCommission').value) || 0,
+        updatedAt: Date.now()
+      };
+
+      const newRef = dealsRef.push();
+      newRef.set(payload)
+        .then(() => {
+          showToast(`Deal ${payload.dealNo} synced across devices`);
+          document.getElementById('newDealForm').reset();
+          document.getElementById('fDate').valueAsDate = new Date();
+          handleFormCommodityChange();
+          handleFormIncotermChange();
+          focusDealOnGlobe(newRef.key);
+        })
+        .catch((err) => showToast('Firebase Error: ' + err.message));
+    });
+
+    /* ================= 5. REAL-TIME LISTENER & INLINE EDITING ================= */
+    const COMMODITY_PRESETS = ['Bitumen', 'Polymer', 'Sulfur', 'Urea'];
+    const STAGES = ['LOI', 'SCO/FCO', 'ICPO', 'SPA/CI', 'INSTRUMENT/TT', 'INSPECTION', 'LOADING', 'COMPLETED'];
+    const INCOTERMS = ['FOB', 'CIF', 'CFR', 'EXW'];
+
+    dealsRef.on('value', (snapshot) => {
+      dealsMap = snapshot.val() || {};
+      updateKPIs();
+      renderDealsTable();
+      updateGlobeRoutes();
+    });
+
+    function updateKPIs() {
+      const entries = Object.values(dealsMap);
+      let activeCount = 0;
+      let completedCount = 0;
+      let pipelineComm = 0;
+      let closedComm = 0;
+      let executionCount = 0;
+
+      entries.forEach((d) => {
+        const comm = parseFloat(d.commission) || 0;
+        if (d.stage === 'COMPLETED') {
+          completedCount++;
+          closedComm += comm;
+        } else {
+          activeCount++;
+          pipelineComm += comm;
+          if (['INSTRUMENT/TT', 'INSPECTION', 'LOADING'].includes(d.stage)) {
+            executionCount++;
+          }
+        }
+      });
+
+      document.getElementById('kpiActive').textContent = activeCount;
+      document.getElementById('kpiTotalSub').textContent = `${entries.length} total logged mandates`;
+      document.getElementById('kpiPipelineComm').textContent = '$' + pipelineComm.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('kpiClosedComm').textContent = '$' + closedComm.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('kpiCompletedCount').textContent = `${completedCount} deals completed`;
+      document.getElementById('kpiExecution').textContent = executionCount;
+    }
+
+    function updateField(id, field, value) {
+      const updates = { updatedAt: Date.now() };
+      if (field === 'commission') {
+        updates[field] = parseFloat(value) || 0;
+      } else {
+        updates[field] = value;
+      }
+
+      if (field === 'incoterm' && (value === 'FOB' || value === 'EXW')) {
+        updates.destPort = '';
+      }
+
+      dealsRef.child(id).update(updates)
+        .then(() => showToast('Updated & synced'))
+        .catch((err) => showToast('Sync error: ' + err.message));
+    }
+
+    function handleRowCommoditySelect(id, selectEl) {
+      if (selectEl.value === '__MANUAL__') {
+        const custom = prompt('Enter custom commodity name:');
+        if (custom && custom.trim()) {
+          updateField(id, 'commodity', custom.trim());
+        } else {
+          renderDealsTable();
+        }
+      } else {
+        updateField(id, 'commodity', selectEl.value);
+      }
+    }
+
+    function deleteDeal(id, dealNo) {
+      if (confirm(`Delete deal ${dealNo || id} permanently across all devices?`)) {
+        dealsRef.child(id).remove()
+          .then(() => showToast(`Deal ${dealNo} removed`));
+      }
+    }
+
+    function renderDealsTable() {
+      const tbody = document.getElementById('dealsTableBody');
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const stageFilter = document.getElementById('stageFilter').value;
+
+      const keys = Object.keys(dealsMap).sort((a, b) => (dealsMap[b].updatedAt || 0) - (dealsMap[a].updatedAt || 0));
+
+      const filtered = keys.filter((id) => {
+        const d = dealsMap[id];
+        if (stageFilter !== 'ALL' && d.stage !== stageFilter) return false;
+        if (!query) return true;
+        const hay = `${d.dealNo} ${d.commodity} ${d.grade} ${d.supplier} ${d.buyer} ${d.source} ${d.originPort} ${d.destPort} ${d.incoterm}`.toLowerCase();
+        return hay.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;padding:28px;color:var(--text-muted);">No matching deals found. Use the form above to log a mandate.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((id) => {
+        const d = dealsMap[id];
+        const isCustomComm = d.commodity && !COMMODITY_PRESETS.includes(d.commodity);
+        const term = d.incoterm || 'FOB';
+        const isFobLike = term === 'FOB' || term === 'EXW';
+
+        const commOptions = [
+          ...COMMODITY_PRESETS.map(c => `<option value="${c}" ${d.commodity === c ? 'selected' : ''}>${c}</option>`),
+          isCustomComm ? `<option value="${escapeHtml(d.commodity)}" selected>${escapeHtml(d.commodity)}</option>` : '',
+          `<option value="__MANUAL__">+ Manual...</option>`
+        ].join('');
+
+        const termOptions = INCOTERMS.map(t => `<option value="${t}" ${term === t ? 'selected' : ''}>${t}</option>`).join('');
+        const stageOptions = STAGES.map(s => `<option value="${s}" ${d.stage === s ? 'selected' : ''}>${s}</option>`).join('');
+
+        return `
+          <tr class="${selectedDealId === id ? 'active-route' : ''}" onclick="focusDealOnGlobe('${id}')">
+            <td><input type="date" class="cell-input mono" value="${escapeHtml(d.date || '')}" onchange="updateField('${id}','date',this.value)" /></td>
+            <td><input type="text" class="cell-input mono" value="${escapeHtml(d.dealNo || '')}" onchange="updateField('${id}','dealNo',this.value)" /></td>
+            <td>
+              <select class="cell-select" onchange="handleRowCommoditySelect('${id}', this)">
+                ${commOptions}
+              </select>
+            </td>
+            <td><input type="text" class="cell-input" value="${escapeHtml(d.grade || '')}" placeholder="Grade" onchange="updateField('${id}','grade',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${escapeHtml(d.supplier || '')}" placeholder="Supplier" onchange="updateField('${id}','supplier',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${escapeHtml(d.buyer || '')}" placeholder="Buyer" onchange="updateField('${id}','buyer',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${escapeHtml(d.source || '')}" placeholder="Source" onchange="updateField('${id}','source',this.value)" /></td>
+            <td>
+              <select class="cell-select incoterm-badge" onchange="updateField('${id}','incoterm',this.value)">
+                ${termOptions}
+              </select>
+            </td>
+            <td><input type="text" class="cell-input" value="${escapeHtml(d.originPort || '')}" placeholder="From Port" onchange="updateField('${id}','originPort',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${isFobLike ? '' : escapeHtml(d.destPort || '')}" placeholder="${isFobLike ? 'N/A (' + term + ')' : 'To Port'}" ${isFobLike ? 'disabled' : ''} onchange="updateField('${id}','destPort',this.value)" /></td>
+            <td>
+              <select class="cell-select stage-select stage-${escapeHtml(d.stage || 'LOI')}" onchange="updateField('${id}','stage',this.value)">
+                ${stageOptions}
+              </select>
+            </td>
+            <td><input type="number" step="0.01" class="cell-input mono" value="${d.commission ?? 0}" onchange="updateField('${id}','commission',this.value)" /></td>
+            <td>
+              <div class="row-actions" onclick="event.stopPropagation()">
+                <button class="icon-btn" title="Locate on 3D Globe" onclick="focusDealOnGlobe('${id}')">Globe</button>
+                <button class="icon-btn del" title="Delete Deal" onclick="deleteDeal('${id}','${escapeHtml(d.dealNo || '')}')">✕</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
+      }[m]));
+    }
+
+    /* ================= 6. SYNCED NOTES SECTION ================= */
+    const notesArea = document.getElementById('deskNotes');
+    const notesStatus = document.getElementById('notesStatus');
+    let isTypingNotes = false;
+    let notesSaveTimeout = null;
+
+    notesRef.on('value', (snap) => {
+      if (!isTypingNotes) {
+        const data = snap.val();
+        notesArea.value = (data && data.text) ? data.text : '';
+        if (data && data.updatedAt) {
+          notesStatus.textContent = 'Last synced: ' + new Date(data.updatedAt).toLocaleTimeString();
+        }
+      }
+    });
+
+    notesArea.addEventListener('input', () => {
+      isTypingNotes = true;
+      notesStatus.textContent = 'Saving changes...';
+      clearTimeout(notesSaveTimeout);
+      notesSaveTimeout = setTimeout(saveNotesNow, 800);
+    });
+
+    function saveNotesNow() {
+      clearTimeout(notesSaveTimeout);
+      notesRef.set({
+        text: notesArea.value,
+        updatedAt: Date.now()
+      }).then(() => {
+        isTypingNotes = false;
+        notesStatus.textContent = 'Synced at ' + new Date().toLocaleTimeString();
+      });
+    }
+
+    /* ================= 7. MARITIME PORT GEOCODING ENGINE ================= */
+    const PORT_COORDS = {
+      // Iran & Persian Gulf
+      'bandar abbas': [27.1832, 56.2666],
+      'bnd': [27.1832, 56.2666],
+      'shahid rajaee': [27.1100, 56.0600],
+      'imam khomeini': [30.4333, 49.0833],
+      'bik': [30.4333, 49.0833],
+      'assaluyeh': [27.4761, 52.6075],
+      'pars': [27.4761, 52.6075],
+      'chabahar': [25.2919, 60.6430],
+      'bushehr': [28.9234, 50.8203],
+      'kharg': [29.2333, 50.3167],
+      'iran': [32.4279, 53.6880],
+      'tehran': [35.6892, 51.3890],
+      'amol': [36.4696, 52.3507],
+      // UAE & Oman & Gulf
+      'jebel ali': [24.9857, 55.0273],
+      'dubai': [25.2048, 55.2708],
+      'uae': [24.4539, 54.3773],
+      'fujairah': [25.1288, 56.3265],
+      'hamriyah': [25.4611, 55.4950],
+      'sharjah': [25.3463, 55.4209],
+      'sohar': [24.3461, 56.7075],
+      'salalah': [17.0194, 54.1108],
+      'sur': [22.5667, 59.5289],
+      'oman': [21.4735, 55.9754],
+      'basra': [30.5085, 47.7804],
+      'umm qasr': [30.0361, 47.9197],
+      'iraq': [33.2232, 43.6793],
+      'jubail': [27.0046, 49.6460],
+      'dammam': [26.4207, 50.0888],
+      'saudi': [23.8859, 45.0792],
+      'ras laffan': [25.9181, 51.5450],
+      'qatar': [25.3548, 51.1839],
+      // South Asia
+      'mundra': [22.8394, 69.7250],
+      'kandla': [23.0333, 70.2167],
+      'deendayal': [23.0333, 70.2167],
+      'hazira': [21.1167, 72.6500],
+      'mumbai': [18.9490, 72.8355],
+      'nhava sheva': [18.9499, 72.9512],
+      'jnpt': [18.9499, 72.9512],
+      'mangalore': [12.9141, 74.8560],
+      'cochin': [9.9312, 76.2673],
+      'chennai': [13.0827, 80.2707],
+      'visakhapatnam': [17.6868, 83.2185],
+      'vizag': [17.6868, 83.2185],
+      'paradip': [20.3166, 86.6114],
+      'haldia': [22.0667, 88.0698],
+      'kolkata': [22.5726, 88.3639],
+      'india': [20.5937, 78.9629],
+      'colombo': [6.9271, 79.8612],
+      'sri lanka': [7.8731, 80.7718],
+      'chittagong': [22.3569, 91.7832],
+      'karachi': [24.8607, 67.0011],
+      // Caspian, Black Sea, Turkey & Europe
+      'baku': [40.4093, 49.8671],
+      'azerbaijan': [40.1431, 47.5769],
+      'poti': [42.1461, 41.6719],
+      'batumi': [41.6168, 41.6367],
+      'georgia': [42.3154, 43.3569],
+      'novorossiysk': [44.7235, 37.7687],
+      'russia': [55.7558, 37.6173],
+      'mersin': [36.8121, 34.6415],
+      'istanbul': [41.0082, 28.9784],
+      'izmir': [38.4237, 27.1428],
+      'turkey': [38.9637, 35.2433],
+      'rotterdam': [51.9244, 4.4777],
+      'antwerp': [51.2194, 4.4025],
+      'hamburg': [53.5511, 9.9937],
+      'constanta': [44.1598, 28.6348],
+      // East Asia & Africa & Americas
+      'qingdao': [36.0671, 120.3826],
+      'shanghai': [31.2304, 121.4737],
+      'ningbo': [29.8683, 121.5440],
+      'tianjin': [39.0842, 117.2010],
+      'china': [35.8617, 104.1954],
+      'singapore': [1.3521, 103.8198],
+      'port klang': [3.0319, 101.3685],
+      'mombasa': [-4.0435, 39.6682],
+      'dar es salaam': [-6.7924, 39.2083],
+      'durban': [-29.8587, 31.0218],
+      'alexandria': [31.2001, 29.9187],
+      'houston': [29.7604, -95.3698],
+      'santos': [-23.9608, -46.3336]
+    };
+
+    function resolveCoords(placeName, fallbackSource) {
+      const candidates = [placeName, fallbackSource].filter(Boolean);
+      for (const raw of candidates) {
+        const key = raw.toLowerCase().trim();
+        if (PORT_COORDS[key]) return { lat: PORT_COORDS[key][0], lng: PORT_COORDS[key][1], label: raw };
+        for (const [k, coords] of Object.entries(PORT_COORDS)) {
+          if (key.includes(k) || k.includes(key)) {
+            return { lat: coords[0], lng: coords[1], label: raw };
+          }
+        }
+      }
+      return null;
+    }
+
+    /* ================= 8. 3D DAY/NIGHT SATELLITE GLOBE ================= */
+    let globeInstance = null;
+    let dayNightShaderMat = null;
+
+    function getSunPosition() {
+      const now = new Date();
+      const startOfYear = new Date(Date.UTC(now.getUTCFullYear(), 0, 0));
+      const diff = now - startOfYear;
+      const dayOfYear = Math.floor(diff / 86400000);
+
+      // Solar declination (degrees)
+      const declination = 23.44 * Math.sin(((2 * Math.PI) / 365) * (dayOfYear - 81));
+
+      // Subsolar longitude based on UTC hours
+      const utcHours = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600;
+      let subsolarLng = (12 - utcHours) * 15;
+      if (subsolarLng > 180) subsolarLng -= 360;
+      if (subsolarLng < -180) subsolarLng += 360;
+
+      return { lat: declination, lng: subsolarLng };
+    }
+
+    function initEarthGlobe() {
+      const container = document.getElementById('earthGlobe');
+      const dayUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg';
+      const nightUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg';
+      const bumpUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png';
+
+      const loader = new THREE.TextureLoader();
+      Promise.all([
+        loader.loadAsync(dayUrl),
+        loader.loadAsync(nightUrl),
+        loader.loadAsync(bumpUrl)
+      ]).then(([dayTex, nightTex, bumpTex]) => {
+        const sun = getSunPosition();
+
+        dayNightShaderMat = new THREE.ShaderMaterial({
+          uniforms: {
+            dayTexture: { value: dayTex },
+            nightTexture: { value: nightTex },
+            sunPosition: { value: new THREE.Vector2(sun.lng, sun.lat) }
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            varying vec3 vWorldNormal;
+            void main() {
+              vUv = uv;
+              vWorldNormal = normalize(mat3(modelMatrix) * normal);
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+          `,
+          fragmentShader: `
+            uniform sampler2D dayTexture;
+            uniform sampler2D nightTexture;
+            uniform vec2 sunPosition;
+            varying vec2 vUv;
+            varying vec3 vWorldNormal;
+
+            void main() {
+              float lngRad = radians(sunPosition.x);
+              float latRad = radians(sunPosition.y);
+              // Match ThreeGlobe spherical mapping
+              vec3 sunDir = normalize(vec3(
+                cos(latRad) * sin(lngRad),
+                sin(latRad),
+                cos(latRad) * cos(lngRad)
+              ));
+
+              float intensity = dot(normalize(vWorldNormal), sunDir);
+              vec4 dayColor = texture2D(dayTexture, vUv);
+              vec4 nightColor = texture2D(nightTexture, vUv) * 1.45;
+              float blend = smoothstep(-0.12, 0.14, intensity);
+              gl_FragColor = mix(nightColor, dayColor, blend);
+            }
+          `
+        });
+
+        globeInstance = Globe()(container)
+          .width(container.clientWidth)
+          .height(container.clientHeight)
+          .globeMaterial(dayNightShaderMat)
+          .bumpImageUrl(bumpUrl)
+          .backgroundColor('rgba(0,0,0,0)')
+          .showAtmosphere(true)
+          .atmosphereColor('#38BDF8')
+          .atmosphereAltitude(0.16)
+          // Points (FOB & CIF Ports)
+          .pointLat('lat')
+          .pointLng('lng')
+          .pointColor('color')
+          .pointAltitude(0.025)
+          .pointRadius('radius')
+          .pointLabel('label')
+          // Rings (Pulsing Beacons)
+          .ringLat('lat')
+          .ringLng('lng')
+          .ringColor('color')
+          .ringMaxRadius(4.2)
+          .ringPropagationSpeed(2.2)
+          .ringRepeatPeriod(1100)
+          // Arcs (CIF / CFR Maritime Routes)
+          .arcStartLat('startLat')
+          .arcStartLng('startLng')
+          .arcEndLat('endLat')
+          .arcEndLng('endLng')
+          .arcColor(() => ['#F59E0B', '#38BDF8', '#10B981'])
+          .arcDashLength(0.45)
+          .arcDashGap(0.22)
+          .arcDashAnimateTime(2200)
+          .arcStroke(0.85)
+          .arcLabel('label');
+
+        globeInstance.controls().autoRotate = true;
+        globeInstance.controls().autoRotateSpeed = 0.65;
+        globeInstance.controls().enableDamping = true;
+
+        // Focus Middle East / Indian Ocean corridor initially
+        globeInstance.pointOfView({ lat: 24.5, lng: 58.0, altitude: 2.05 }, 800);
+
+        updateGlobeRoutes();
+
+        // Update real-time solar terminator every 30s
+        setInterval(() => {
+          if (dayNightShaderMat) {
+            const s = getSunPosition();
+            dayNightShaderMat.uniforms.sunPosition.value.set(s.lng, s.lat);
+          }
+        }, 30000);
+
+        window.addEventListener('resize', () => {
+          if (globeInstance && container) {
+            globeInstance.width(container.clientWidth);
+            globeInstance.height(container.clientHeight);
+          }
+        });
+      });
+    }
+
+    function updateGlobeRoutes() {
+      if (!globeInstance) return;
+
+      const points = [];
+      const rings = [];
+      const arcs = [];
+      let routeCount = 0;
+
+      Object.entries(dealsMap).forEach(([id, d]) => {
+        const term = d.incoterm || 'FOB';
+        const origin = resolveCoords(d.originPort, d.source);
+        const isCifLike = (term === 'CIF' || term === 'CFR');
+        const dest = isCifLike ? resolveCoords(d.destPort, '') : null;
+
+        if (origin) {
+          routeCount++;
+          const originTitle = `
+            <div style="background:#0F172A;color:#fff;padding:8px 11px;border-radius:8px;border:1px solid #B48A3E;font-family:Inter,sans-serif;font-size:12px;">
+              <strong style="color:#F59E0B;">${escapeHtml(d.dealNo || 'Deal')} • ${escapeHtml(term)}</strong><br/>
+              ${escapeHtml(d.commodity || '')} ${escapeHtml(d.grade || '')}<br/>
+              Loading: <b>${escapeHtml(d.originPort || d.source)}</b><br/>
+              Stage: <span style="color:#38BDF8;">${escapeHtml(d.stage || '')}</span>
+            </div>
+          `;
+          points.push({
+            lat: origin.lat,
+            lng: origin.lng,
+            color: '#F59E0B',
+            radius: 0.45,
+            label: originTitle
+          });
+          rings.push({
+            lat: origin.lat,
+            lng: origin.lng,
+            color: () => 'rgba(245, 158, 11, 0.75)'
+          });
+        }
+
+        if (origin && dest && isCifLike) {
+          const routeTitle = `
+            <div style="background:#0F172A;color:#fff;padding:8px 11px;border-radius:8px;border:1px solid #10B981;font-family:Inter,sans-serif;font-size:12px;">
+              <strong style="color:#10B981;">${escapeHtml(d.dealNo || 'Deal')} • ${escapeHtml(term)} ROUTE</strong><br/>
+              ${escapeHtml(d.commodity || '')} ${escapeHtml(d.grade || '')}<br/>
+              ${escapeHtml(d.originPort)} → <b>${escapeHtml(d.destPort)}</b><br/>
+              Stage: <span style="color:#F59E0B;">${escapeHtml(d.stage || '')}</span>
+            </div>
+          `;
+          points.push({
+            lat: dest.lat,
+            lng: dest.lng,
+            color: '#10B981',
+            radius: 0.45,
+            label: routeTitle
+          });
+          rings.push({
+            lat: dest.lat,
+            lng: dest.lng,
+            color: () => 'rgba(16, 185, 129, 0.75)'
+          });
+          arcs.push({
+            startLat: origin.lat,
+            startLng: origin.lng,
+            endLat: dest.lat,
+            endLng: dest.lng,
+            label: routeTitle
+          });
+        }
+      });
+
+      globeInstance.pointsData(points);
+      globeInstance.ringsData(rings);
+      globeInstance.arcsData(arcs);
+      document.getElementById('activePinsLabel').textContent = `${routeCount} MAPPED DEALS • ${arcs.length} CIF ARCS`;
+    }
+
+    function focusDealOnGlobe(id) {
+      selectedDealId = id;
+      const d = dealsMap[id];
+      if (!d || !globeInstance) return;
+
+      const origin = resolveCoords(d.originPort, d.source);
+      const dest = (d.incoterm === 'CIF' || d.incoterm === 'CFR') ? resolveCoords(d.destPort, '') : null;
+
+      if (origin && dest) {
+        const midLat = (origin.lat + dest.lat) / 2;
+        const midLng = (origin.lng + dest.lng) / 2;
+        globeInstance.pointOfView({ lat: midLat, lng: midLng, altitude: 1.65 }, 900);
+      } else if (origin) {
+        globeInstance.pointOfView({ lat: origin.lat, lng: origin.lng, altitude: 1.45 }, 900);
+      }
+    }
+
+    function toggleGlobeSpin() {
+      if (!globeInstance) return;
+      const ctrl = globeInstance.controls();
+      ctrl.autoRotate = !ctrl.autoRotate;
+      document.getElementById('toggleSpinBtn').textContent = ctrl.autoRotate ? 'Pause Spin' : 'Resume Spin';
+    }
+
+    function resetGlobeView() {
+      if (!globeInstance) return;
+      selectedDealId = null;
+      globeInstance.pointOfView({ lat: 24.5, lng: 58.0, altitude: 2.05 }, 900);
+    }
+
+    // Initialize 3D Globe on load
+    window.addEventListener('DOMContentLoaded', initEarthGlobe);
+  </script>
+</body>
+</html>
