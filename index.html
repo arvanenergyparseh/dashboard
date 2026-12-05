@@ -12,7 +12,7 @@
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
   <script src="https://unpkg.com/globe.gl@2.32.1/dist/globe.gl.min.js"></script>
 
-  <!-- Firebase Compat SDK (Realtime Database) -->
+  <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -46,11 +46,7 @@
       --shadow: 0 14px 36px rgba(2, 6, 23, 0.5);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -82,11 +78,7 @@
       flex-wrap: wrap;
     }
 
-    .brand-cluster {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
+    .brand-cluster { display: flex; align-items: center; gap: 13px; }
 
     .brand-logo {
       width: 46px;
@@ -115,12 +107,7 @@
       font-weight: 600;
     }
 
-    .telemetry-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .telemetry-strip { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .clock-pill {
       background: var(--navy-card);
@@ -135,9 +122,7 @@
       gap: 6px;
     }
 
-    .clock-pill strong {
-      color: var(--gold);
-    }
+    .clock-pill strong { color: var(--gold); }
 
     .sync-badge {
       display: inline-flex;
@@ -150,6 +135,7 @@
       background: var(--emerald-bg);
       color: var(--emerald);
       border: 1px solid rgba(16, 185, 129, 0.38);
+      cursor: pointer;
     }
 
     .sync-badge.warn {
@@ -183,11 +169,7 @@
     }
 
     /* ================= KPI METRICS ================= */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
     .kpi-card {
       background: linear-gradient(160deg, var(--navy-card-elevated) 0%, var(--navy-card) 100%);
@@ -202,9 +184,7 @@
     .kpi-card::before {
       content: '';
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       height: 3px;
       background: var(--gold);
     }
@@ -279,12 +259,7 @@
       gap: 8px;
     }
 
-    .panel-title .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-    }
+    .panel-title .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
 
     /* ================= GLOBE ================= */
     .globe-wrapper {
@@ -296,21 +271,12 @@
       overflow: hidden;
     }
 
-    #earthGlobe {
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-    }
-
-    #earthGlobe:active {
-      cursor: grabbing;
-    }
+    #earthGlobe { width: 100%; height: 100%; cursor: grab; }
+    #earthGlobe:active { cursor: grabbing; }
 
     .globe-hud-top {
       position: absolute;
-      top: 10px;
-      left: 12px;
-      right: 12px;
+      top: 10px; left: 12px; right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -331,11 +297,7 @@
       pointer-events: auto;
     }
 
-    .hud-controls {
-      display: flex;
-      gap: 6px;
-      pointer-events: auto;
-    }
+    .hud-controls { display: flex; gap: 6px; pointer-events: auto; }
 
     .hud-btn {
       background: var(--navy-card-elevated);
@@ -349,16 +311,11 @@
       transition: all 0.15s;
     }
 
-    .hud-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+    .hud-btn:hover { border-color: var(--gold); color: var(--gold); }
 
     .globe-legend {
       position: absolute;
-      bottom: 10px;
-      left: 12px;
-      right: 12px;
+      bottom: 10px; left: 12px; right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -373,17 +330,11 @@
       gap: 8px;
     }
 
-    .legend-items {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      color: var(--text-main);
-    }
+    .legend-items { display: flex; gap: 12px; align-items: center; color: var(--text-main); }
 
     .legend-dot {
       display: inline-block;
-      width: 9px;
-      height: 9px;
+      width: 9px; height: 9px;
       border-radius: 50%;
       margin-right: 5px;
     }
@@ -396,19 +347,9 @@
       gap: 11px;
     }
 
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .field-group.span-2 {
-      grid-column: span 2;
-    }
-
-    .field-group.span-3 {
-      grid-column: span 3;
-    }
+    .field-group { display: flex; flex-direction: column; gap: 4px; }
+    .field-group.span-2 { grid-column: span 2; }
+    .field-group.span-3 { grid-column: span 3; }
 
     .field-group label {
       font-size: 0.69rem;
@@ -431,19 +372,9 @@
       transition: all 0.15s;
     }
 
-    .control::placeholder {
-      color: #64748B;
-    }
-
-    .control:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 2px var(--gold-soft);
-    }
-
-    .control.cif-highlight {
-      border-color: var(--emerald);
-      box-shadow: 0 0 0 2px var(--emerald-bg);
-    }
+    .control::placeholder { color: #64748B; }
+    .control:focus { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
+    .control.cif-highlight { border-color: var(--emerald); box-shadow: 0 0 0 2px var(--emerald-bg); }
 
     .calc-preview {
       background: rgba(212, 175, 55, 0.12);
@@ -476,23 +407,11 @@
       width: 100%;
     }
 
-    .btn-gold:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
+    .btn-gold:hover { filter: brightness(1.08); transform: translateY(-1px); }
 
     /* ================= TABLE ================= */
-    .table-toolbar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-    }
+    .table-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .table-wrap { width: 100%; overflow-x: auto; }
 
     table {
       width: 100%;
@@ -514,23 +433,10 @@
       white-space: nowrap;
     }
 
-    tbody tr {
-      border-bottom: 1px solid rgba(34, 59, 105, 0.55);
-      transition: background 0.12s;
-    }
-
-    tbody tr:hover {
-      background: rgba(19, 40, 80, 0.6);
-    }
-
-    tbody tr.active-route {
-      background: rgba(212, 175, 55, 0.11);
-    }
-
-    td {
-      padding: 6px 6px;
-      vertical-align: middle;
-    }
+    tbody tr { border-bottom: 1px solid rgba(34, 59, 105, 0.55); transition: background 0.12s; }
+    tbody tr:hover { background: rgba(19, 40, 80, 0.6); }
+    tbody tr.active-route { background: rgba(212, 175, 55, 0.11); }
+    td { padding: 6px 6px; vertical-align: middle; }
 
     .cell-input, .cell-select {
       width: 100%;
@@ -544,14 +450,8 @@
       outline: none;
     }
 
-    .cell-input:focus, .cell-select:focus {
-      border-color: var(--gold);
-      background: var(--navy-input);
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
+    .cell-input:focus, .cell-select:focus { border-color: var(--gold); background: var(--navy-input); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
 
     .profit-pill {
       font-family: 'JetBrains Mono', monospace;
@@ -566,37 +466,11 @@
       white-space: nowrap;
     }
 
-    .stage-select {
-      font-weight: 700;
-      font-size: 0.72rem;
-      border-radius: 999px;
-      padding: 5px 8px;
-      cursor: pointer;
-    }
-
-    .stage-LOI, .stage-SCO\/FCO {
-      background: var(--sky-bg);
-      color: var(--sky);
-      border-color: rgba(56, 189, 248, 0.4);
-    }
-
-    .stage-ICPO, .stage-SPA\/CI {
-      background: var(--violet-bg);
-      color: var(--violet);
-      border-color: rgba(167, 139, 250, 0.4);
-    }
-
-    .stage-INSTRUMENT\/TT, .stage-INSPECTION, .stage-LOADING {
-      background: var(--amber-bg);
-      color: var(--amber);
-      border-color: rgba(245, 158, 11, 0.4);
-    }
-
-    .stage-COMPLETED {
-      background: var(--emerald-bg);
-      color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.45);
-    }
+    .stage-select { font-weight: 700; font-size: 0.72rem; border-radius: 999px; padding: 5px 8px; cursor: pointer; }
+    .stage-LOI, .stage-SCO\/FCO { background: var(--sky-bg); color: var(--sky); border-color: rgba(56, 189, 248, 0.4); }
+    .stage-ICPO, .stage-SPA\/CI { background: var(--violet-bg); color: var(--violet); border-color: rgba(167, 139, 250, 0.4); }
+    .stage-INSTRUMENT\/TT, .stage-INSPECTION, .stage-LOADING { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.4); }
+    .stage-COMPLETED { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.45); }
 
     .icon-btn {
       border: 1px solid var(--navy-border-hover);
@@ -608,24 +482,11 @@
       cursor: pointer;
     }
 
-    .icon-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .icon-btn.del:hover {
-      border-color: var(--rose);
-      color: var(--rose);
-      background: var(--rose-bg);
-    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .icon-btn.del:hover { border-color: var(--rose); color: var(--rose); background: var(--rose-bg); }
 
     /* ================= NOTES ================= */
-    .notes-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .notes-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
 
     .notes-area {
       width: 100%;
@@ -642,9 +503,7 @@
       outline: none;
     }
 
-    .notes-area:focus {
-      border-color: var(--gold);
-    }
+    .notes-area:focus { border-color: var(--gold); }
 
     .notes-footer {
       display: flex;
@@ -659,8 +518,7 @@
     /* ================= TOAST ================= */
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 20px; right: 20px;
       background: #050C1A;
       color: #FFFFFF;
       border: 1px solid var(--gold-border);
@@ -676,10 +534,7 @@
       z-index: 999;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 1180px) {
       .command-grid { grid-template-columns: 1fr; }
@@ -703,7 +558,7 @@
         <img src="arvan.jpg" alt="Arvan Energy Parseh" class="brand-logo" onerror="this.src='https://placehold.co/100x100/0E1F3F/D4AF37?text=AEP'" />
         <div class="brand-text">
           <h1>ARVAN ENERGY PARSEH</h1>
-          <span>Navy Commodity & Profit Desk</span>
+          <span>Auto-Sync Commodity & Profit Desk</span>
         </div>
       </div>
 
@@ -711,9 +566,9 @@
         <div class="clock-pill"><strong>THR</strong> <span id="clockTehran">--:--</span></div>
         <div class="clock-pill"><strong>DXB</strong> <span id="clockDubai">--:--</span></div>
         <div class="clock-pill"><strong>IST</strong> <span id="clockIST">--:--</span></div>
-        <div class="sync-badge" id="syncBadge">
+        <div class="sync-badge" id="syncBadge" onclick="pullFromCloud(true)" title="Click to force immediate cloud sync">
           <span class="pulse-dot"></span>
-          <span id="syncText">INITIALIZING...</span>
+          <span id="syncText">AUTO-SYNC READY</span>
         </div>
       </div>
     </div>
@@ -781,7 +636,7 @@
       <div class="panel">
         <div class="panel-header">
           <div class="panel-title"><span class="dot"></span> New Deal Entry & Profit Calculator</div>
-          <span style="font-size:0.72rem;color:var(--text-muted);">Instant Save + Firebase Sync</span>
+          <span style="font-size:0.72rem;color:var(--text-muted);">Dual-Engine Cloud Auto-Sync</span>
         </div>
 
         <form id="newDealForm" class="form-body" novalidate>
@@ -871,7 +726,7 @@
           </div>
 
           <div class="field-group span-2">
-            <label id="fDestLabel">To Port (CIF Destination)</label>
+            <label id="fDestLabel">To Port (CIF Destination) *</label>
             <input type="text" id="fDestPort" class="control cif-highlight" placeholder="Mundra, Kandla, Mersin, Shanghai..." />
           </div>
 
@@ -883,7 +738,7 @@
           </div>
 
           <div class="field-group span-3">
-            <button type="submit" class="btn-gold">+ SAVE & SYNC DEAL</button>
+            <button type="submit" class="btn-gold">+ SAVE & AUTO-SYNC DEAL</button>
           </div>
         </form>
       </div>
@@ -944,13 +799,13 @@
     <section class="panel">
       <div class="panel-header">
         <div class="panel-title"><span class="dot"></span> Deal Notes & Operational Remarks</div>
-        <button type="button" class="btn-gold" style="width:auto;padding:6px 14px;font-size:0.75rem;" onclick="saveNotesNow()">Sync Notes</button>
+        <button type="button" class="btn-gold" style="width:auto;padding:6px 14px;font-size:0.75rem;" onclick="saveNotesNow()">Sync Notes Now</button>
       </div>
       <div class="notes-body">
         <textarea id="deskNotes" class="notes-area" placeholder="Write live deal notes, banking instructions, vessel status, or reminders here..."></textarea>
         <div class="notes-footer">
-          <span id="notesStatus">Ready</span>
-          <span>Auto-saves locally & syncs to Firebase</span>
+          <span id="notesStatus">Auto-sync active</span>
+          <span>Syncs across all devices automatically</span>
         </div>
       </div>
     </section>
@@ -979,64 +834,144 @@
     setInterval(updateClocks, 1000);
     updateClocks();
 
-    /* ================= STORAGE & FIREBASE SYNC ================= */
-    const LOCAL_DEALS_KEY = 'arvan_parseh_deals_v3';
-    const LOCAL_NOTES_KEY = 'arvan_parseh_notes_v3';
+    /* ================= DUAL-ENGINE AUTO-SYNC (SDK + HTTPS REST) ================= */
+    const DB_ROOT = "https://arvandashboard-default-rtdb.firebaseio.com";
+    const NODE_PATH = "arvan_desk_live";
+    const LOCAL_DEALS_KEY = "arvan_parseh_deals_live";
+    const LOCAL_NOTES_KEY = "arvan_parseh_notes_live";
 
     let dealsMap = {};
     try {
-      dealsMap = JSON.parse(localStorage.getItem(LOCAL_DEALS_KEY) || '{}');
+      dealsMap = JSON.parse(localStorage.getItem(LOCAL_DEALS_KEY) || "{}");
     } catch (_) {
       dealsMap = {};
     }
 
-    let db = null;
-    let dealsRef = null;
-    let notesRef = null;
-    let firebaseReady = false;
+    let sdkDealsRef = null;
+    let sdkNotesRef = null;
+
+    function setSyncBadge(ok, label) {
+      const badge = document.getElementById('syncBadge');
+      const text = document.getElementById('syncText');
+      if (ok) {
+        badge.classList.remove('warn');
+      } else {
+        badge.classList.add('warn');
+      }
+      text.textContent = label;
+    }
 
     try {
-      firebase.initializeApp({
-        databaseURL: "https://arvandashboard-default-rtdb.firebaseio.com/"
-      });
-      db = firebase.database();
-      dealsRef = db.ref('arvan_desk_v3/deals');
-      notesRef = db.ref('arvan_desk_v3/notes');
+      if (typeof firebase !== "undefined") {
+        firebase.initializeApp({
+          projectId: "arvandashboard",
+          databaseURL: DB_ROOT
+        });
+        const db = firebase.database();
+        sdkDealsRef = db.ref(`${NODE_PATH}/deals`);
+        sdkNotesRef = db.ref(`${NODE_PATH}/notes`);
 
-      db.ref('.info/connected').on('value', (snap) => {
-        const badge = document.getElementById('syncBadge');
-        const text = document.getElementById('syncText');
-        if (snap.val() === true) {
-          firebaseReady = true;
-          badge.classList.remove('warn');
-          text.textContent = 'LIVE SYNC • FIREBASE';
-        } else {
-          firebaseReady = false;
-          badge.classList.add('warn');
-          text.textContent = 'LOCAL + RECONNECTING';
-        }
-      });
+        sdkDealsRef.on("value", (snap) => {
+          const remote = snap.val();
+          if (remote && typeof remote === "object") {
+            mergeRemoteDeals(remote);
+          }
+          setSyncBadge(true, "AUTO-SYNC LIVE • CLOUD");
+        }, () => {});
 
-      dealsRef.on('value', (snap) => {
-        const remote = snap.val();
-        if (remote && typeof remote === 'object') {
-          dealsMap = remote;
-          localStorage.setItem(LOCAL_DEALS_KEY, JSON.stringify(dealsMap));
-        } else if (Object.keys(dealsMap).length > 0) {
-          // Push local deals up if cloud is empty
-          dealsRef.set(dealsMap).catch(() => {});
-        }
-        refreshAllViews();
-      }, (err) => {
-        const badge = document.getElementById('syncBadge');
-        const text = document.getElementById('syncText');
-        badge.classList.add('warn');
-        text.textContent = 'SAVED LOCALLY (CHECK FB RULES)';
-        console.warn('Firebase read permission warning:', err.message);
-      });
-    } catch (err) {
-      console.warn('Firebase init fallback to local:', err);
+        sdkNotesRef.on("value", (snap) => {
+          if (!typingNotes && snap.val() && typeof snap.val().text === "string") {
+            applyRemoteNotes(snap.val());
+          }
+        }, () => {});
+      }
+    } catch (e) {
+      console.warn("SDK init fallback to REST:", e);
     }
+
+    async function restGet(path) {
+      const res = await fetch(`${DB_ROOT}/${NODE_PATH}/${path}.json?t=${Date.now()}`, {
+        method: "GET",
+        cache: "no-store"
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function restPut(path, data) {
+      const res = await fetch(`${DB_ROOT}/${NODE_PATH}/${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    async function restDelete(path) {
+      const res = await fetch(`${DB_ROOT}/${NODE_PATH}/${path}.json`, {
+        method: "DELETE"
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    }
+
+    function mergeRemoteDeals(remote) {
+      let changed = false;
+      const remoteKeys = Object.keys(remote);
+      const localKeys = Object.keys(dealsMap);
+
+      if (remoteKeys.length !== localKeys.length) changed = true;
+
+      for (const k of remoteKeys) {
+        if (!dealsMap[k] || (remote[k].updatedAt || 0) > (dealsMap[k].updatedAt || 0)) {
+          dealsMap[k] = remote[k];
+          changed = true;
+        }
+      }
+
+      for (const k of localKeys) {
+        if (!remote[k] && (Date.now() - (dealsMap[k].updatedAt || 0) > 6000)) {
+          delete dealsMap[k];
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        persistLocal();
+        refreshAllViews();
+      }
+    }
+
+    async function pullFromCloud(manual = false) {
+      try {
+        const [remoteDeals, remoteNotes] = await Promise.all([
+          restGet("deals"),
+          restGet("notes")
+        ]);
+
+        if (remoteDeals && typeof remoteDeals === "object") {
+          mergeRemoteDeals(remoteDeals);
+        } else if (Object.keys(dealsMap).length > 0) {
+          await restPut("deals", dealsMap);
+        }
+
+        if (!typingNotes && remoteNotes && typeof remoteNotes.text === "string") {
+          applyRemoteNotes(remoteNotes);
+        }
+
+        setSyncBadge(true, "AUTO-SYNC LIVE • CLOUD");
+        if (manual) showToast("Cloud sync complete");
+      } catch (err) {
+        const isPerm = String(err.message).includes("401") || String(err.message).includes("403");
+        setSyncBadge(false, isPerm ? "PUBLISH FIREBASE RULES" : "LOCAL + RETRYING SYNC");
+        if (manual) {
+          showToast(isPerm ? "Publish Firebase Rules for arvan_desk_live" : "Retrying cloud connection...");
+        }
+      }
+    }
+
+    setInterval(() => pullFromCloud(false), 2500);
 
     function persistLocal() {
       try {
@@ -1053,9 +988,7 @@
     }
 
     function computeProfit(deal) {
-      const qty = parseFloat(deal.qty) || 0;
-      const rate = parseFloat(deal.rate) || 0;
-      return qty * rate;
+      return (parseFloat(deal.qty) || 0) * (parseFloat(deal.rate) || 0);
     }
 
     function fmtUsd(num) {
@@ -1065,7 +998,7 @@
       });
     }
 
-    /* ================= FORM LOGIC (CIF / FOB ALWAYS WORKABLE) ================= */
+    /* ================= FORM LOGIC ================= */
     document.getElementById('fDate').valueAsDate = new Date();
     let selectedDealId = null;
 
@@ -1080,9 +1013,7 @@
       const originLabel = document.getElementById('fOriginLabel');
       const destLabel = document.getElementById('fDestLabel');
 
-      // Keep destination field ALWAYS enabled so user is never blocked
       destInput.disabled = false;
-
       if (term === 'CIF' || term === 'CFR') {
         originLabel.textContent = `From Port (${term} Loading) *`;
         destLabel.textContent = `To Port (${term} Destination) *`;
@@ -1102,7 +1033,7 @@
       document.getElementById('fProfitPreview').textContent = fmtUsd(qty * rate);
     }
 
-    document.getElementById('newDealForm').addEventListener('submit', (e) => {
+    document.getElementById('newDealForm').addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const dealNo = document.getElementById('fDealNo').value.trim();
@@ -1111,19 +1042,17 @@
       const destPort = document.getElementById('fDestPort').value.trim();
 
       if (!dealNo) {
-        showToast('Please enter a Deal Number');
+        showToast('Enter Deal Number');
         document.getElementById('fDealNo').focus();
         return;
       }
-
       if (!originPort) {
-        showToast('Please enter the Loading / Origin Port');
+        showToast('Enter Loading / From Port');
         document.getElementById('fOriginPort').focus();
         return;
       }
-
       if ((incoterm === 'CIF' || incoterm === 'CFR') && !destPort) {
-        showToast(`Please enter the ${incoterm} Destination Port`);
+        showToast(`Enter ${incoterm} Destination Port`);
         document.getElementById('fDestPort').focus();
         return;
       }
@@ -1145,7 +1074,7 @@
         source: document.getElementById('fSource').value.trim(),
         incoterm,
         originPort,
-        destPort: (incoterm === 'FOB' || incoterm === 'EXW') ? (destPort || '') : destPort,
+        destPort,
         qty,
         rate,
         profit: qty * rate,
@@ -1153,13 +1082,11 @@
         updatedAt: Date.now()
       };
 
-      // 1. Save immediately in memory + localStorage so UI updates instantly
       dealsMap[id] = payload;
       persistLocal();
       refreshAllViews();
       focusDealOnGlobe(id);
 
-      // 2. Reset form keeping CIF ready
       document.getElementById('newDealForm').reset();
       document.getElementById('fDate').valueAsDate = new Date();
       document.getElementById('fIncoterm').value = 'CIF';
@@ -1167,13 +1094,14 @@
       handleFormIncotermChange();
       updateFormProfitPreview();
 
-      // 3. Push to Firebase
-      if (dealsRef) {
-        dealsRef.child(id).set(payload)
-          .then(() => showToast(`Saved & synced ${payload.dealNo} (${fmtUsd(payload.profit)})`))
-          .catch(() => showToast(`Saved ${payload.dealNo} locally — publish Firebase Rules to sync cloud`));
-      } else {
-        showToast(`Saved ${payload.dealNo} (${fmtUsd(payload.profit)})`);
+      try {
+        await restPut(`deals/${id}`, payload);
+        if (sdkDealsRef) sdkDealsRef.child(id).set(payload).catch(() => {});
+        setSyncBadge(true, "AUTO-SYNC LIVE • CLOUD");
+        showToast(`Synced ${payload.dealNo} (${fmtUsd(payload.profit)})`);
+      } catch (_) {
+        setSyncBadge(false, "PUBLISH FIREBASE RULES");
+        showToast(`Saved locally — publish Firebase Rules to sync cloud`);
       }
     });
 
@@ -1194,12 +1122,8 @@
 
     function updateKPIs() {
       const list = Object.values(dealsMap);
-      let activeDeals = 0;
-      let activeVol = 0;
-      let activeProfit = 0;
-      let closedProfit = 0;
-      let closedDeals = 0;
-      let execCount = 0;
+      let activeDeals = 0, activeVol = 0, activeProfit = 0;
+      let closedProfit = 0, closedDeals = 0, execCount = 0;
 
       list.forEach((d) => {
         const qty = parseFloat(d.qty) || 0;
@@ -1213,9 +1137,7 @@
           activeDeals++;
           activeVol += qty;
           activeProfit += prof;
-          if (['INSTRUMENT/TT', 'INSPECTION', 'LOADING'].includes(d.stage)) {
-            execCount++;
-          }
+          if (['INSTRUMENT/TT', 'INSPECTION', 'LOADING'].includes(d.stage)) execCount++;
         }
       });
 
@@ -1228,7 +1150,7 @@
       document.getElementById('kpiExecution').textContent = execCount;
     }
 
-    function updateField(id, field, rawValue) {
+    async function updateField(id, field, rawValue) {
       if (!dealsMap[id]) return;
       const d = { ...dealsMap[id], updatedAt: Date.now() };
 
@@ -1245,12 +1167,13 @@
       updateGlobeRoutes();
       renderDealsTable();
 
-      if (dealsRef) {
-        dealsRef.child(id).update(d)
-          .then(() => showToast('Updated & synced'))
-          .catch(() => showToast('Updated locally (publish Firebase Rules for cloud sync)'));
-      } else {
-        showToast('Updated');
+      try {
+        await restPut(`deals/${id}`, d);
+        if (sdkDealsRef) sdkDealsRef.child(id).set(d).catch(() => {});
+        setSyncBadge(true, "AUTO-SYNC LIVE • CLOUD");
+        showToast('Synced');
+      } catch (_) {
+        showToast('Saved locally');
       }
     }
 
@@ -1267,14 +1190,15 @@
       }
     }
 
-    function deleteDeal(id, dealNo) {
+    async function deleteDeal(id, dealNo) {
       if (!confirm(`Delete deal ${dealNo || 'this record'}?`)) return;
       delete dealsMap[id];
       persistLocal();
       refreshAllViews();
-      if (dealsRef) {
-        dealsRef.child(id).remove().catch(() => {});
-      }
+      try {
+        await restDelete(`deals/${id}`);
+        if (sdkDealsRef) sdkDealsRef.child(id).remove().catch(() => {});
+      } catch (_) {}
       showToast('Deal deleted');
     }
 
@@ -1351,46 +1275,44 @@
       }[c]));
     }
 
-    /* ================= NOTES SYNC ================= */
+    /* ================= NOTES AUTO-SYNC ================= */
     const notesArea = document.getElementById('deskNotes');
     const notesStatus = document.getElementById('notesStatus');
     let typingNotes = false;
     let notesTimer = null;
+    let lastNotesUpdated = 0;
 
     notesArea.value = localStorage.getItem(LOCAL_NOTES_KEY) || '';
 
-    if (notesRef) {
-      notesRef.on('value', (snap) => {
-        if (!typingNotes) {
-          const data = snap.val();
-          if (data && typeof data.text === 'string') {
-            notesArea.value = data.text;
-            localStorage.setItem(LOCAL_NOTES_KEY, data.text);
-            if (data.updatedAt) {
-              notesStatus.textContent = 'Synced: ' + new Date(data.updatedAt).toLocaleTimeString();
-            }
-          }
-        }
-      }, () => {});
+    function applyRemoteNotes(data) {
+      if ((data.updatedAt || 0) >= lastNotesUpdated && notesArea.value !== data.text) {
+        notesArea.value = data.text;
+        lastNotesUpdated = data.updatedAt || Date.now();
+        localStorage.setItem(LOCAL_NOTES_KEY, data.text);
+        notesStatus.textContent = 'Synced: ' + new Date(lastNotesUpdated).toLocaleTimeString();
+      }
     }
 
     notesArea.addEventListener('input', () => {
       typingNotes = true;
       localStorage.setItem(LOCAL_NOTES_KEY, notesArea.value);
-      notesStatus.textContent = 'Saving...';
+      notesStatus.textContent = 'Syncing...';
       clearTimeout(notesTimer);
-      notesTimer = setTimeout(saveNotesNow, 750);
+      notesTimer = setTimeout(saveNotesNow, 700);
     });
 
-    function saveNotesNow() {
+    async function saveNotesNow() {
       clearTimeout(notesTimer);
-      localStorage.setItem(LOCAL_NOTES_KEY, notesArea.value);
+      const payload = { text: notesArea.value, updatedAt: Date.now() };
+      lastNotesUpdated = payload.updatedAt;
+      localStorage.setItem(LOCAL_NOTES_KEY, payload.text);
       typingNotes = false;
-      if (notesRef) {
-        notesRef.set({ text: notesArea.value, updatedAt: Date.now() })
-          .then(() => { notesStatus.textContent = 'Synced at ' + new Date().toLocaleTimeString(); })
-          .catch(() => { notesStatus.textContent = 'Saved locally at ' + new Date().toLocaleTimeString(); });
-      } else {
+
+      try {
+        await restPut("notes", payload);
+        if (sdkNotesRef) sdkNotesRef.set(payload).catch(() => {});
+        notesStatus.textContent = 'Auto-synced at ' + new Date().toLocaleTimeString();
+      } catch (_) {
         notesStatus.textContent = 'Saved locally at ' + new Date().toLocaleTimeString();
       }
     }
@@ -1473,7 +1395,7 @@
     function initEarthGlobe() {
       const el = document.getElementById('earthGlobe');
       if (typeof THREE === 'undefined' || typeof Globe === 'undefined') {
-        el.innerHTML = '<div style="padding:24px;color:#94A3B8;font-size:13px;">3D Globe assets offline. Deal desk and profit sheet remain fully active.</div>';
+        el.innerHTML = '<div style="padding:24px;color:#94A3B8;font-size:13px;">3D Globe assets offline. Deal desk and auto-sync remain active.</div>';
         return;
       }
 
@@ -1622,6 +1544,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       refreshAllViews();
+      pullFromCloud(false);
       initEarthGlobe();
     });
   </script>
