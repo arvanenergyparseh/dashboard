@@ -566,9 +566,9 @@
         <div class="clock-pill"><strong>THR</strong> <span id="clockTehran">--:--</span></div>
         <div class="clock-pill"><strong>DXB</strong> <span id="clockDubai">--:--</span></div>
         <div class="clock-pill"><strong>IST</strong> <span id="clockIST">--:--</span></div>
-        <div class="sync-badge" id="syncBadge" onclick="pullFromCloud(true)" title="Click to force immediate cloud sync">
+        <div class="sync-badge" id="syncBadge" onclick="pullFromCloud(true)" title="Click to test & sync Firebase immediately">
           <span class="pulse-dot"></span>
-          <span id="syncText">AUTO-SYNC READY</span>
+          <span id="syncText">CONNECTING...</span>
         </div>
       </div>
     </div>
@@ -636,7 +636,7 @@
       <div class="panel">
         <div class="panel-header">
           <div class="panel-title"><span class="dot"></span> New Deal Entry & Profit Calculator</div>
-          <span style="font-size:0.72rem;color:var(--text-muted);">Dual-Engine Cloud Auto-Sync</span>
+          <span style="font-size:0.72rem;color:var(--text-muted);">arvandashboard-default-rtdb.firebaseio.com</span>
         </div>
 
         <form id="newDealForm" class="form-body" novalidate>
@@ -834,11 +834,11 @@
     setInterval(updateClocks, 1000);
     updateClocks();
 
-    /* ================= DUAL-ENGINE AUTO-SYNC (SDK + HTTPS REST) ================= */
+    /* ================= DUAL-ENGINE AUTO-SYNC ================= */
     const DB_ROOT = "https://arvandashboard-default-rtdb.firebaseio.com";
-    const NODE_PATH = "arvan_desk_live";
-    const LOCAL_DEALS_KEY = "arvan_parseh_deals_live";
-    const LOCAL_NOTES_KEY = "arvan_parseh_notes_live";
+    const NODE_PATH = "arvan_desk_v3";
+    const LOCAL_DEALS_KEY = "arvan_parseh_deals_v3";
+    const LOCAL_NOTES_KEY = "arvan_parseh_notes_v3";
 
     let dealsMap = {};
     try {
@@ -961,12 +961,15 @@
         }
 
         setSyncBadge(true, "AUTO-SYNC LIVE • CLOUD");
-        if (manual) showToast("Cloud sync complete");
+        if (manual) showToast("Firebase connected & synced");
       } catch (err) {
-        const isPerm = String(err.message).includes("401") || String(err.message).includes("403");
-        setSyncBadge(false, isPerm ? "PUBLISH FIREBASE RULES" : "LOCAL + RETRYING SYNC");
+        const msg = String(err.message || "");
+        const isPerm = msg.includes("401") || msg.includes("403");
+        setSyncBadge(false, isPerm ? "PUBLISH FIREBASE RULES" : "DNS/NETWORK BLOCKED");
         if (manual) {
-          showToast(isPerm ? "Publish Firebase Rules for arvan_desk_live" : "Retrying cloud connection...");
+          showToast(isPerm
+            ? "Firebase 401/403: Publish Rules in Firebase Console"
+            : "Cannot reach firebaseio.com — check NextDNS/internet");
         }
       }
     }
@@ -984,7 +987,7 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
     }
 
     function computeProfit(deal) {
@@ -1099,9 +1102,12 @@
         if (sdkDealsRef) sdkDealsRef.child(id).set(payload).catch(() => {});
         setSyncBadge(true, "AUTO-SYNC LIVE • CLOUD");
         showToast(`Synced ${payload.dealNo} (${fmtUsd(payload.profit)})`);
-      } catch (_) {
-        setSyncBadge(false, "PUBLISH FIREBASE RULES");
-        showToast(`Saved locally — publish Firebase Rules to sync cloud`);
+      } catch (err) {
+        const isPerm = String(err.message).includes("401") || String(err.message).includes("403");
+        setSyncBadge(false, isPerm ? "PUBLISH FIREBASE RULES" : "DNS/NETWORK BLOCKED");
+        showToast(isPerm
+          ? "Saved locally — Firebase blocked write (401/403)"
+          : "Saved locally — firebaseio.com blocked by DNS/network");
       }
     });
 
