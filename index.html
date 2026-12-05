@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ARVAN ENERGY PARSEH | Global Commodity & Deal Desk</title>
+  <title>ARVAN ENERGY PARSEH | Navy Deal & Profit Desk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Three.js & Globe.gl -->
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
@@ -18,32 +18,32 @@
 
   <style>
     :root {
-      --bg-base: #F4F6F9;
-      --bg-surface: #FFFFFF;
-      --bg-glass: rgba(255, 255, 255, 0.88);
-      --bg-subtle: #F8FAFC;
-      --navy-primary: #0F172A;
-      --navy-secondary: #1E293B;
-      --text-muted: #64748B;
-      --gold-accent: #B48A3E;
-      --gold-light: #F7F1E3;
-      --gold-border: rgba(180, 138, 62, 0.35);
-      --border-hairline: #E2E8F0;
-      --emerald: #059669;
-      --emerald-bg: #ECFDF5;
-      --blue: #2563EB;
-      --blue-bg: #EFF6FF;
-      --amber: #D97706;
-      --amber-bg: #FFFBEB;
-      --purple: #7C3AED;
-      --purple-bg: #F5F3FF;
-      --rose: #E11D48;
-      --rose-bg: #FFF1F2;
-      --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-float: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
-      --radius-lg: 16px;
-      --radius-md: 10px;
+      --navy-abyss: #060E1E;
+      --navy-bg: #0A162E;
+      --navy-card: #0F2042;
+      --navy-card-2: #142954;
+      --navy-input: #081226;
+      --navy-border: #233B68;
+      --navy-border-bright: #355896;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.16);
+      --gold-border: rgba(212, 175, 55, 0.45);
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --emerald: #10B981;
+      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --sky: #38BDF8;
+      --sky-bg: rgba(56, 189, 248, 0.14);
+      --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --violet: #A78BFA;
+      --violet-bg: rgba(167, 139, 250, 0.14);
+      --rose: #FB7185;
+      --rose-bg: rgba(251, 113, 133, 0.15);
+      --radius-lg: 14px;
+      --radius-md: 9px;
       --radius-sm: 6px;
+      --shadow: 0 14px 34px rgba(2, 6, 23, 0.45);
     }
 
     * {
@@ -54,8 +54,8 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at 15% 10%, #FFFFFF 0%, #F1F5F9 60%, #E8EEF5 100%);
-      color: var(--navy-primary);
+      background: radial-gradient(circle at 20% 0%, #132852 0%, var(--navy-bg) 48%, var(--navy-abyss) 100%);
+      color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
     }
@@ -65,99 +65,97 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: var(--bg-glass);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-hairline);
-      padding: 12px 24px;
+      background: rgba(8, 18, 38, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--navy-border);
+      padding: 12px 22px;
     }
 
     .topbar-inner {
-      max-width: 1620px;
+      max-width: 1700px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand-cluster {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 13px;
     }
 
     .brand-logo {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
       object-fit: cover;
       border: 1px solid var(--gold-border);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-      background: #fff;
+      background: var(--navy-card);
     }
 
     .brand-text h1 {
       font-family: 'Cinzel', serif;
-      font-size: 1.18rem;
+      font-size: 1.12rem;
       font-weight: 700;
-      letter-spacing: 0.07em;
-      color: var(--navy-primary);
+      letter-spacing: 0.08em;
+      color: #FFFFFF;
       line-height: 1.2;
     }
 
     .brand-text span {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.16em;
-      color: var(--gold-accent);
+      color: var(--gold);
       font-weight: 600;
     }
 
     .telemetry-strip {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .clock-pill {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      padding: 6px 12px;
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
+      padding: 6px 11px;
       border-radius: 999px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: var(--navy-secondary);
+      font-size: 0.72rem;
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
     .clock-pill strong {
-      color: var(--gold-accent);
-      font-weight: 600;
+      color: var(--gold);
     }
 
     .sync-badge {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
       background: var(--emerald-bg);
       color: var(--emerald);
-      border: 1px solid rgba(5, 150, 105, 0.25);
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
     .sync-badge.offline {
       background: var(--amber-bg);
       color: var(--amber);
-      border-color: rgba(217, 119, 6, 0.25);
+      border-color: rgba(245, 158, 11, 0.35);
     }
 
     .pulse-dot {
@@ -174,114 +172,108 @@
       100% { transform: scale(0.95); opacity: 1; }
     }
 
-    /* ================= MAIN CONTAINER ================= */
+    /* ================= LAYOUT ================= */
     .container {
-      max-width: 1620px;
+      max-width: 1700px;
       margin: 0 auto;
-      padding: 22px 24px 48px;
+      padding: 20px 22px 48px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
-    /* ================= KPI METRICS ROW ================= */
+    /* ================= KPI METRICS ================= */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      gap: 14px;
     }
 
     .kpi-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      background: linear-gradient(160deg, var(--navy-card-2) 0%, var(--navy-card) 100%);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-card);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .kpi-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold-border);
-    }
-
-    .kpi-card::after {
+    .kpi-card::before {
       content: '';
       position: absolute;
       top: 0;
       left: 0;
-      width: 3px;
-      height: 100%;
-      background: var(--gold-accent);
+      right: 0;
+      height: 3px;
+      background: var(--gold);
     }
 
-    .kpi-card.emerald::after { background: var(--emerald); }
-    .kpi-card.blue::after { background: var(--blue); }
-    .kpi-card.navy::after { background: var(--navy-primary); }
+    .kpi-card.emerald::before { background: var(--emerald); }
+    .kpi-card.sky::before { background: var(--sky); }
+    .kpi-card.amber::before { background: var(--amber); }
 
     .kpi-label {
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-weight: 700;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      margin-bottom: 8px;
     }
 
     .kpi-value {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 700;
-      color: var(--navy-primary);
+      color: #FFFFFF;
       line-height: 1.15;
     }
 
     .kpi-sub {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    /* ================= GLOBE & QUICK ENTRY SPLIT ================= */
+    /* ================= SPLIT COMMAND GRID ================= */
     .command-grid {
       display: grid;
-      grid-template-columns: 1.15fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.08fr 1fr;
+      gap: 18px;
       align-items: stretch;
     }
 
     .panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
+      background: var(--navy-card);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
+      box-shadow: var(--shadow);
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
 
     .panel-header {
-      padding: 15px 20px;
-      border-bottom: 1px solid var(--border-hairline);
+      padding: 13px 18px;
+      background: rgba(8, 18, 38, 0.65);
+      border-bottom: 1px solid var(--navy-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 100%);
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     .panel-title {
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--navy-primary);
+      letter-spacing: 0.09em;
+      color: #FFFFFF;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -291,17 +283,17 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--gold-accent);
+      background: var(--gold);
     }
 
-    /* Globe Container */
+    /* ================= GLOBE ================= */
     .globe-wrapper {
       position: relative;
       width: 100%;
-      height: 430px;
-      background: radial-gradient(circle at center, #0F172A 0%, #060B16 100%);
-      overflow: hidden;
+      height: 440px;
+      background: radial-gradient(circle at center, #0F2347 0%, #050C1A 100%);
       flex: 1;
+      overflow: hidden;
     }
 
     #earthGlobe {
@@ -316,25 +308,24 @@
 
     .globe-hud-top {
       position: absolute;
-      top: 12px;
-      left: 14px;
-      right: 14px;
+      top: 10px;
+      left: 12px;
+      right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      pointer-events: none;
       z-index: 10;
       gap: 8px;
       flex-wrap: wrap;
+      pointer-events: none;
     }
 
     .hud-tag {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #F8FAFC;
+      background: rgba(6, 14, 30, 0.82);
+      border: 1px solid var(--navy-border-bright);
+      color: var(--text-main);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       padding: 5px 10px;
       border-radius: 6px;
       pointer-events: auto;
@@ -347,37 +338,36 @@
     }
 
     .hud-btn {
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--navy-primary);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: var(--navy-card-2);
+      color: #FFFFFF;
+      border: 1px solid var(--navy-border-bright);
       padding: 5px 10px;
       border-radius: 6px;
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.15s;
     }
 
     .hud-btn:hover {
-      background: #FFFFFF;
-      color: var(--gold-accent);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .globe-legend {
       position: absolute;
-      bottom: 12px;
-      left: 14px;
-      right: 14px;
+      bottom: 10px;
+      left: 12px;
+      right: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 14, 30, 0.85);
+      border: 1px solid var(--navy-border);
       padding: 7px 12px;
       border-radius: 8px;
-      color: #E2E8F0;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
+      color: var(--text-muted);
       z-index: 10;
       flex-wrap: wrap;
       gap: 8px;
@@ -385,8 +375,9 @@
 
     .legend-items {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
+      color: var(--text-main);
     }
 
     .legend-dot {
@@ -399,16 +390,16 @@
 
     /* ================= NEW DEAL FORM ================= */
     .form-body {
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 11px;
     }
 
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field-group.span-2 {
@@ -420,8 +411,8 @@
     }
 
     .field-group label {
-      font-size: 0.71rem;
-      font-weight: 600;
+      font-size: 0.69rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
@@ -429,74 +420,74 @@
 
     .control {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       font-family: 'Inter', sans-serif;
-      font-size: 0.84rem;
-      color: var(--navy-primary);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
+      font-size: 0.82rem;
+      color: #FFFFFF;
+      background: var(--navy-input);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-sm);
       outline: none;
-      transition: all 0.18s;
+      transition: all 0.15s;
+    }
+
+    .control::placeholder {
+      color: #64748B;
     }
 
     .control:focus {
-      background: #FFFFFF;
-      border-color: var(--gold-accent);
-      box-shadow: 0 0 0 3px rgba(180, 138, 62, 0.12);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold-soft);
     }
 
     .control:disabled {
-      background: #EEF2F6;
-      color: #94A3B8;
+      background: rgba(8, 18, 38, 0.45);
+      color: #64748B;
       cursor: not-allowed;
       font-style: italic;
     }
 
+    .calc-preview {
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+    }
+
+    .calc-preview strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--gold);
+      font-size: 0.92rem;
+    }
+
     .btn-gold {
-      background: linear-gradient(135deg, #B48A3E 0%, #9A722C 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #E2BE48 0%, #B88E1E 100%);
+      color: #060E1E;
       border: none;
       border-radius: var(--radius-sm);
-      padding: 11px 18px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.05em;
       cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
+      transition: all 0.18s;
     }
 
     .btn-gold:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.08);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(180, 138, 62, 0.28);
     }
 
-    /* ================= DEAL TABLE SECTION ================= */
+    /* ================= TABLE ================= */
     .table-toolbar {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .search-input {
-      padding: 7px 12px;
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-sm);
-      font-size: 0.8rem;
-      background: var(--bg-subtle);
-      min-width: 210px;
-      outline: none;
-    }
-
-    .search-input:focus {
-      border-color: var(--gold-accent);
-      background: #FFFFFF;
     }
 
     .table-wrap {
@@ -507,143 +498,126 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1380px;
-      font-size: 0.82rem;
+      min-width: 1620px;
+      font-size: 0.8rem;
     }
 
     thead th {
-      background: #F8FAFC;
+      background: #081329;
       color: var(--text-muted);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1.5px solid var(--border-hairline);
+      padding: 11px 8px;
+      border-bottom: 1px solid var(--navy-border);
       white-space: nowrap;
     }
 
     tbody tr {
-      border-bottom: 1px solid var(--border-hairline);
-      transition: background 0.15s;
+      border-bottom: 1px solid rgba(35, 59, 104, 0.55);
+      transition: background 0.12s;
     }
 
     tbody tr:hover {
-      background: #FAFBFD;
+      background: rgba(20, 41, 84, 0.55);
     }
 
     tbody tr.active-route {
-      background: #FDFBF6;
+      background: rgba(212, 175, 55, 0.1);
     }
 
     td {
-      padding: 8px 8px;
+      padding: 6px 6px;
       vertical-align: middle;
     }
 
     .cell-input, .cell-select {
       width: 100%;
-      padding: 6px 8px;
-      font-size: 0.8rem;
+      padding: 6px 7px;
+      font-size: 0.79rem;
       font-family: inherit;
-      color: var(--navy-primary);
-      background: transparent;
-      border: 1px solid transparent;
+      color: #F8FAFC;
+      background: rgba(8, 18, 38, 0.65);
+      border: 1px solid rgba(53, 88, 150, 0.45);
       border-radius: 5px;
-      transition: all 0.15s;
-    }
-
-    .cell-input:hover, .cell-select:hover {
-      border-color: var(--border-hairline);
-      background: #FFFFFF;
+      outline: none;
     }
 
     .cell-input:focus, .cell-select:focus {
-      border-color: var(--gold-accent);
-      background: #FFFFFF;
-      outline: none;
-      box-shadow: 0 0 0 2px rgba(180, 138, 62, 0.12);
+      border-color: var(--gold);
+      background: var(--navy-input);
     }
 
     .cell-input:disabled {
-      color: #94A3B8;
+      opacity: 0.45;
+      cursor: not-allowed;
       font-style: italic;
-      background: transparent;
-      border-color: transparent;
     }
 
     .mono {
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
     }
 
-    /* Stage Pill Styling */
+    .profit-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--emerald);
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      white-space: nowrap;
+    }
+
     .stage-select {
       font-weight: 700;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-size: 0.72rem;
       border-radius: 999px;
-      padding: 5px 10px;
+      padding: 5px 8px;
       cursor: pointer;
-      border: 1px solid transparent;
     }
 
     .stage-LOI, .stage-SCO\/FCO {
-      background: var(--blue-bg);
-      color: var(--blue);
-      border-color: rgba(37, 99, 235, 0.25);
+      background: var(--sky-bg);
+      color: var(--sky);
+      border-color: rgba(56, 189, 248, 0.4);
     }
 
     .stage-ICPO, .stage-SPA\/CI {
-      background: var(--purple-bg);
-      color: var(--purple);
-      border-color: rgba(124, 58, 237, 0.25);
+      background: var(--violet-bg);
+      color: var(--violet);
+      border-color: rgba(167, 139, 250, 0.4);
     }
 
     .stage-INSTRUMENT\/TT, .stage-INSPECTION, .stage-LOADING {
       background: var(--amber-bg);
       color: var(--amber);
-      border-color: rgba(217, 119, 6, 0.28);
+      border-color: rgba(245, 158, 11, 0.4);
     }
 
     .stage-COMPLETED {
       background: var(--emerald-bg);
       color: var(--emerald);
-      border-color: rgba(5, 150, 105, 0.28);
-    }
-
-    .incoterm-badge {
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 0.75rem;
-      border-radius: 6px;
-      padding: 5px 7px;
-      background: var(--gold-light);
-      color: #8A6421;
-      border: 1px solid var(--gold-border);
-    }
-
-    .row-actions {
-      display: flex;
-      gap: 5px;
-      align-items: center;
+      border-color: rgba(16, 185, 129, 0.45);
     }
 
     .icon-btn {
-      border: 1px solid var(--border-hairline);
-      background: #FFFFFF;
-      color: var(--navy-secondary);
-      border-radius: 6px;
-      padding: 5px 8px;
-      font-size: 0.75rem;
+      border: 1px solid var(--navy-border-bright);
+      background: var(--navy-input);
+      color: var(--text-main);
+      border-radius: 5px;
+      padding: 5px 7px;
+      font-size: 0.72rem;
       cursor: pointer;
-      transition: all 0.15s;
     }
 
     .icon-btn:hover {
-      border-color: var(--gold-accent);
-      color: var(--gold-accent);
+      border-color: var(--gold);
+      color: var(--gold);
     }
 
     .icon-btn.del:hover {
@@ -652,9 +626,9 @@
       background: var(--rose-bg);
     }
 
-    /* ================= NOTES SECTION ================= */
+    /* ================= NOTES ================= */
     .notes-body {
-      padding: 18px 20px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -662,31 +636,28 @@
 
     .notes-area {
       width: 100%;
-      min-height: 135px;
-      padding: 14px 16px;
-      border: 1px solid var(--border-hairline);
+      min-height: 130px;
+      padding: 12px 14px;
+      background: var(--navy-input);
+      border: 1px solid var(--navy-border);
       border-radius: var(--radius-md);
-      background: var(--bg-subtle);
+      color: #FFFFFF;
       font-family: 'Inter', sans-serif;
-      font-size: 0.88rem;
-      line-height: 1.6;
-      color: var(--navy-primary);
+      font-size: 0.86rem;
+      line-height: 1.55;
       resize: vertical;
       outline: none;
-      transition: all 0.2s;
     }
 
     .notes-area:focus {
-      background: #FFFFFF;
-      border-color: var(--gold-accent);
-      box-shadow: 0 0 0 3px rgba(180, 138, 62, 0.12);
+      border-color: var(--gold);
     }
 
     .notes-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       flex-wrap: wrap;
       gap: 8px;
@@ -695,21 +666,21 @@
     /* ================= TOAST ================= */
     .toast {
       position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--navy-primary);
+      bottom: 20px;
+      right: 20px;
+      background: #060E1E;
       color: #FFFFFF;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      border-left: 4px solid var(--gold-accent);
-      box-shadow: var(--shadow-float);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
       pointer-events: none;
-      transition: all 0.25s ease;
-      z-index: 500;
+      transition: all 0.22s ease;
+      z-index: 999;
     }
 
     .toast.show {
@@ -717,48 +688,29 @@
       transform: translateY(0);
     }
 
-    /* ================= RESPONSIVE ================= */
     @media (max-width: 1180px) {
-      .command-grid {
-        grid-template-columns: 1fr;
-      }
-      .kpi-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+      .command-grid { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 680px) {
-      .topbar {
-        padding: 10px 14px;
-      }
-      .container {
-        padding: 14px 12px 36px;
-      }
-      .kpi-grid {
-        grid-template-columns: 1fr;
-      }
-      .form-body {
-        grid-template-columns: 1fr;
-      }
-      .field-group.span-2, .field-group.span-3 {
-        grid-column: span 1;
-      }
-      .globe-wrapper {
-        height: 340px;
-      }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .form-body { grid-template-columns: 1fr; }
+      .field-group.span-2, .field-group.span-3 { grid-column: span 1; }
+      .globe-wrapper { height: 330px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= TOP HEADER ================= -->
+  <!-- ================= HEADER ================= -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand-cluster">
-        <img src="arvan.jpg" alt="Arvan Energy Parseh" class="brand-logo" onerror="this.src='https://placehold.co/100x100/0F172A/B48A3E?text=AEP'" />
+        <img src="arvan.jpg" alt="Arvan Energy Parseh" class="brand-logo" onerror="this.src='https://placehold.co/100x100/0F2042/D4AF37?text=AEP'" />
         <div class="brand-text">
           <h1>ARVAN ENERGY PARSEH</h1>
-          <span>Global Trade & Mandate Business Desk</span>
+          <span>Navy Commodity & Profit Desk</span>
         </div>
       </div>
 
@@ -774,43 +726,42 @@
     </div>
   </header>
 
-  <!-- ================= MAIN DASHBOARD ================= -->
   <main class="container">
 
-    <!-- LIVE METRICS ROW -->
+    <!-- ================= LIVE METRICS ================= -->
     <section class="kpi-grid">
-      <div class="kpi-card navy">
-        <div class="kpi-label">Active Mandates <span>LIVE</span></div>
+      <div class="kpi-card sky">
+        <div class="kpi-label">Active Deals <span>LIVE</span></div>
         <div class="kpi-value" id="kpiActive">0</div>
-        <div class="kpi-sub" id="kpiTotalSub">0 total logged deals</div>
+        <div class="kpi-sub" id="kpiActiveVolume">0.00 MT active volume</div>
       </div>
 
       <div class="kpi-card">
-        <div class="kpi-label">Expected Pipeline Commission <span>USD</span></div>
-        <div class="kpi-value" id="kpiPipelineComm">$0.00</div>
-        <div class="kpi-sub">Active deals in negotiation / transit</div>
+        <div class="kpi-label">Expected Active Profit <span>USD</span></div>
+        <div class="kpi-value" id="kpiActiveProfit">$0.00</div>
+        <div class="kpi-sub" id="kpiTotalDeals">0 total logged deals</div>
       </div>
 
       <div class="kpi-card emerald">
-        <div class="kpi-label">Completed Commission <span>SETTLED</span></div>
-        <div class="kpi-value" id="kpiClosedComm">$0.00</div>
-        <div class="kpi-sub" id="kpiCompletedCount">0 deals completed</div>
+        <div class="kpi-label">Completed Profit <span>SETTLED</span></div>
+        <div class="kpi-value" id="kpiClosedProfit">$0.00</div>
+        <div class="kpi-sub" id="kpiClosedCount">0 completed deals</div>
       </div>
 
-      <div class="kpi-card blue">
-        <div class="kpi-label">Execution / Loading Stage <span>ACTIVE</span></div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Execution / Transit <span>STAGE</span></div>
         <div class="kpi-value" id="kpiExecution">0</div>
         <div class="kpi-sub">Instrument / Inspection / Loading</div>
       </div>
     </section>
 
-    <!-- 3D EARTH GLOBE + NEW DEAL ENTRY -->
+    <!-- ================= GLOBE + NEW DEAL FORM ================= -->
     <section class="command-grid">
 
-      <!-- LIVE DAY/NIGHT SATELLITE GLOBE -->
+      <!-- 3D EARTH GLOBE -->
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title"><span class="dot"></span> Global Maritime Telemetry (Live Solar Day/Night)</div>
+          <div class="panel-title"><span class="dot"></span> Live Solar Day/Night Global Deal Globe</div>
           <div class="hud-controls">
             <button class="hud-btn" id="toggleSpinBtn" onclick="toggleGlobeSpin()">Pause Spin</button>
             <button class="hud-btn" onclick="resetGlobeView()">Reset View</button>
@@ -818,31 +769,32 @@
         </div>
         <div class="globe-wrapper">
           <div class="globe-hud-top">
-            <div class="hud-tag" id="solarUtcLabel">SOLAR SYNC: UTC --:--</div>
-            <div class="hud-tag" id="activePinsLabel">0 ACTIVE ROUTES</div>
+            <div class="hud-tag" id="solarUtcLabel">SOLAR: UTC --:--</div>
+            <div class="hud-tag" id="activePinsLabel">0 MAPPED DEALS • 0 CIF ARCS</div>
           </div>
           <div id="earthGlobe"></div>
           <div class="globe-legend">
             <div class="legend-items">
-              <span><i class="legend-dot" style="background:#F59E0B;"></i>FOB / Origin Port</span>
-              <span><i class="legend-dot" style="background:#10B981;"></i>CIF / Discharge Port</span>
-              <span><i class="legend-dot" style="background:#38BDF8;"></i>CIF Maritime Arc</span>
+              <span><i class="legend-dot" style="background:#F59E0B;"></i>Origin / FOB</span>
+              <span><i class="legend-dot" style="background:#10B981;"></i>CIF Destination</span>
+              <span><i class="legend-dot" style="background:#38BDF8;"></i>CIF Route Arc</span>
             </div>
-            <span style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:#94A3B8;">Click any deal row to focus</span>
+            <span class="mono" style="font-size:0.68rem;">Click any row to focus</span>
           </div>
         </div>
       </div>
 
-      <!-- LOG NEW DEAL -->
+      <!-- NEW DEAL ENTRY -->
       <div class="panel">
         <div class="panel-header">
-          <div class="panel-title"><span class="dot"></span> Log New Trade Mandate</div>
-          <span style="font-size:0.74rem;color:var(--text-muted);">Auto-syncs across all devices</span>
+          <div class="panel-title"><span class="dot"></span> New Deal Entry & Profit Calculator</div>
+          <span style="font-size:0.72rem;color:var(--text-muted);">Profit = Quantity (MT) × Rate ($/MT)</span>
         </div>
+
         <form id="newDealForm" class="form-body">
           <div class="field-group">
             <label>Date</label>
-            <input type="date" id="fDate" class="control" required />
+            <input type="date" id="fDate" class="control mono" required />
           </div>
 
           <div class="field-group">
@@ -853,10 +805,10 @@
           <div class="field-group">
             <label>Incoterm</label>
             <select id="fIncoterm" class="control" onchange="handleFormIncotermChange()">
-              <option value="FOB">FOB (Origin Port)</option>
-              <option value="CIF">CIF (Origin → Dest)</option>
-              <option value="CFR">CFR (Origin → Dest)</option>
-              <option value="EXW">EXW (Ex-Works)</option>
+              <option value="FOB">FOB</option>
+              <option value="CIF">CIF</option>
+              <option value="CFR">CFR</option>
+              <option value="EXW">EXW</option>
             </select>
           </div>
 
@@ -867,18 +819,28 @@
               <option value="Polymer">Polymer</option>
               <option value="Sulfur">Sulfur</option>
               <option value="Urea">Urea</option>
-              <option value="Manual">Manual (Custom)</option>
+              <option value="Manual">Manual</option>
             </select>
           </div>
 
           <div class="field-group" id="fCustomCommodityWrap" style="display:none;">
-            <label>Custom Commodity</label>
+            <label>Manual Commodity</label>
             <input type="text" id="fCustomCommodity" class="control" placeholder="Type commodity..." />
           </div>
 
           <div class="field-group">
             <label>Grade (Manual)</label>
-            <input type="text" id="fGrade" class="control" placeholder="e.g. VG-30, 60/70, N46" />
+            <input type="text" id="fGrade" class="control" placeholder="VG-30, 60/70, Granular" />
+          </div>
+
+          <div class="field-group">
+            <label>Quantity (MT)</label>
+            <input type="number" step="0.01" min="0" id="fQty" class="control mono" placeholder="1000" oninput="updateFormProfitPreview()" required />
+          </div>
+
+          <div class="field-group">
+            <label>Commission Rate ($ / MT)</label>
+            <input type="number" step="0.01" min="0" id="fRate" class="control mono" placeholder="7.50" oninput="updateFormProfitPreview()" required />
           </div>
 
           <div class="field-group">
@@ -897,49 +859,51 @@
 
           <div class="field-group">
             <label>Supplier</label>
-            <input type="text" id="fSupplier" class="control" placeholder="Supplier / Refinery" />
+            <input type="text" id="fSupplier" class="control" placeholder="Supplier name" />
           </div>
 
           <div class="field-group">
             <label>Buyer</label>
-            <input type="text" id="fBuyer" class="control" placeholder="Buyer Company" />
+            <input type="text" id="fBuyer" class="control" placeholder="Buyer name" />
           </div>
 
           <div class="field-group">
-            <label>Source (Origin / Country)</label>
-            <input type="text" id="fSource" class="control" placeholder="e.g. Iran, Oman, UAE" />
+            <label>Source (Origin)</label>
+            <input type="text" id="fSource" class="control" placeholder="Iran, Oman, UAE..." />
           </div>
 
           <div class="field-group">
-            <label id="fOriginLabel">Loading Port (FOB Where)</label>
-            <input type="text" id="fOriginPort" class="control" placeholder="e.g. Bandar Abbas, Jebel Ali" required />
+            <label id="fOriginLabel">FOB Port / From Where</label>
+            <input type="text" id="fOriginPort" class="control" placeholder="Bandar Abbas, Jebel Ali..." required />
           </div>
 
-          <div class="field-group">
-            <label id="fDestLabel">Destination Port (CIF Where To)</label>
-            <input type="text" id="fDestPort" class="control" placeholder="N/A for FOB" disabled />
+          <div class="field-group span-2">
+            <label id="fDestLabel">CIF Destination / Where Going</label>
+            <input type="text" id="fDestPort" class="control" placeholder="Disabled for FOB" disabled />
           </div>
 
-          <div class="field-group">
-            <label>Expected Commission ($)</label>
-            <input type="number" step="0.01" id="fCommission" class="control mono" placeholder="0.00" />
+          <div class="field-group span-3">
+            <div class="calc-preview">
+              <span>Expected Total Commission / Profit:</span>
+              <strong id="fProfitPreview">$0.00</strong>
+            </div>
           </div>
 
-          <div class="field-group span-3" style="margin-top:4px;">
-            <button type="submit" class="btn-gold">+ ADD DEAL TO LIVE DESK</button>
+          <div class="field-group span-3">
+            <button type="submit" class="btn-gold">+ SAVE & SYNC DEAL</button>
           </div>
         </form>
       </div>
 
     </section>
 
-    <!-- MANUALLY EDITABLE DEAL DESK TABLE -->
+    <!-- ================= EDITABLE DEAL TABLE ================= -->
     <section class="panel">
       <div class="panel-header">
-        <div class="panel-title"><span class="dot"></span> Live Editable Deal Register</div>
+        <div class="panel-title"><span class="dot"></span> Live Editable Deal & Profit Sheet</div>
         <div class="table-toolbar">
-          <input type="text" id="searchInput" class="search-input" placeholder="Filter by deal #, commodity, port, buyer..." oninput="renderDealsTable()" />
-          <select id="stageFilter" class="control" style="width:auto;padding:7px 10px;font-size:0.8rem;" onchange="renderDealsTable()">
+          <input type="text" id="searchInput" class="control" style="width:220px;padding:6px 10px;font-size:0.78rem;" placeholder="Search deal #, commodity, port..." oninput="renderDealsTable()" />
+          <select id="stageFilter" class="control" style="width:auto;padding:6px 10px;font-size:0.78rem;" onchange="renderDealsTable()">
             <option value="ALL">All Stages</option>
             <option value="LOI">LOI</option>
             <option value="SCO/FCO">SCO/FCO</option>
@@ -957,41 +921,43 @@
         <table>
           <thead>
             <tr>
-              <th style="width:125px;">Date</th>
-              <th style="width:125px;">Deal #</th>
-              <th style="width:130px;">Commodity</th>
-              <th style="width:110px;">Grade</th>
-              <th style="width:135px;">Supplier</th>
-              <th style="width:135px;">Buyer</th>
-              <th style="width:110px;">Source</th>
-              <th style="width:92px;">Term</th>
-              <th style="width:135px;">From (Loading)</th>
-              <th style="width:135px;">To (Discharge)</th>
-              <th style="width:155px;">Current Stage</th>
-              <th style="width:125px;">Exp. Comm ($)</th>
-              <th style="width:82px;">Actions</th>
+              <th style="width:120px;">Date</th>
+              <th style="width:118px;">Deal #</th>
+              <th style="width:125px;">Commodity</th>
+              <th style="width:105px;">Grade</th>
+              <th style="width:125px;">Supplier</th>
+              <th style="width:125px;">Buyer</th>
+              <th style="width:105px;">Source</th>
+              <th style="width:86px;">Term</th>
+              <th style="width:125px;">From (FOB/CIF)</th>
+              <th style="width:125px;">To (CIF Dest)</th>
+              <th style="width:105px;">Qty (MT)</th>
+              <th style="width:105px;">Rate ($/MT)</th>
+              <th style="width:125px;">Exp. Profit ($)</th>
+              <th style="width:148px;">Status</th>
+              <th style="width:76px;">Actions</th>
             </tr>
           </thead>
           <tbody id="dealsTableBody">
             <tr>
-              <td colspan="13" style="text-align:center;padding:28px;color:var(--text-muted);">Connecting to Arvan Energy Parseh live database...</td>
+              <td colspan="15" style="text-align:center;padding:24px;color:var(--text-muted);">Loading live deals from Firebase...</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- DEDICATED NOTES & NOTICE BOARD -->
+    <!-- ================= NOTES SECTION ================= -->
     <section class="panel">
       <div class="panel-header">
-        <div class="panel-title"><span class="dot"></span> Executive Operations & Deal Notes</div>
-        <button class="btn-gold" style="padding:7px 14px;font-size:0.78rem;" onclick="saveNotesNow()">Save Notes</button>
+        <div class="panel-title"><span class="dot"></span> Deal Notes & Operational Remarks</div>
+        <button class="btn-gold" style="padding:6px 13px;font-size:0.75rem;" onclick="saveNotesNow()">Sync Notes</button>
       </div>
       <div class="notes-body">
-        <textarea id="deskNotes" class="notes-area" placeholder="Enter live operational directives, LC/TT banking reminders, vessel laycan updates, or counterparty notes here... (Syncs automatically across all devices)"></textarea>
+        <textarea id="deskNotes" class="notes-area" placeholder="Write live deal notes, banking instructions, vessel status, or reminders here..."></textarea>
         <div class="notes-footer">
-          <span id="notesStatus">Synced with Firebase Realtime Database</span>
-          <span>Auto-saves 800ms after typing</span>
+          <span id="notesStatus">Ready</span>
+          <span>Auto-saves across all devices</span>
         </div>
       </div>
     </section>
@@ -1001,7 +967,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    /* ================= 1. MULTI-TIMEZONE CLOCKS ================= */
+    /* ================= CLOCKS ================= */
     function updateClocks() {
       const now = new Date();
       const fmt = (tz) => new Intl.DateTimeFormat('en-GB', {
@@ -1015,25 +981,24 @@
       const utcStr = new Intl.DateTimeFormat('en-GB', {
         timeZone: 'UTC', hour: '2-digit', minute: '2-digit', hour12: false
       }).format(now);
-      document.getElementById('solarUtcLabel').textContent = `SOLAR SYNC: UTC ${utcStr}`;
+      document.getElementById('solarUtcLabel').textContent = `SOLAR: UTC ${utcStr}`;
     }
     setInterval(updateClocks, 1000);
     updateClocks();
 
-    /* ================= 2. FIREBASE REALTIME DB INIT ================= */
+    /* ================= FIREBASE INIT ================= */
     const firebaseConfig = {
       databaseURL: "https://arvandashboard-default-rtdb.firebaseio.com/"
     };
 
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
-    const dealsRef = db.ref('arvan_desk/deals');
-    const notesRef = db.ref('arvan_desk/notes');
+    const dealsRef = db.ref('arvan_desk_v2/deals');
+    const notesRef = db.ref('arvan_desk_v2/notes');
 
     let dealsMap = {};
     let selectedDealId = null;
 
-    // Connection status listener
     db.ref('.info/connected').on('value', (snap) => {
       const badge = document.getElementById('syncBadge');
       const text = document.getElementById('syncText');
@@ -1051,410 +1016,379 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
     }
 
-    /* ================= 3. FORM CONTROLS & INCOTERM LOGIC ================= */
+    function computeProfit(deal) {
+      const qty = parseFloat(deal.qty) || 0;
+      const rate = parseFloat(deal.rate) || 0;
+      return qty * rate;
+    }
+
+    function fmtUsd(num) {
+      return '$' + (parseFloat(num) || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    /* ================= FORM & PROFIT PREVIEW ================= */
     document.getElementById('fDate').valueAsDate = new Date();
 
     function handleFormCommodityChange() {
       const val = document.getElementById('fCommodity').value;
-      const wrap = document.getElementById('fCustomCommodityWrap');
-      wrap.style.display = val === 'Manual' ? 'flex' : 'none';
+      document.getElementById('fCustomCommodityWrap').style.display = val === 'Manual' ? 'flex' : 'none';
     }
 
     function handleFormIncotermChange() {
       const term = document.getElementById('fIncoterm').value;
       const destInput = document.getElementById('fDestPort');
-      const originLabel = document.getElementById('fOriginLabel');
-      const destLabel = document.getElementById('fDestLabel');
-
-      if (term === 'FOB' || term === 'EXW') {
-        originLabel.textContent = term === 'FOB' ? 'Loading Port (FOB Where)' : 'Pickup Location (EXW)';
-        destLabel.textContent = 'Destination Port (Disabled)';
+      const isFob = term === 'FOB' || term === 'EXW';
+      destInput.disabled = isFob;
+      destInput.required = !isFob;
+      if (isFob) {
         destInput.value = '';
-        destInput.placeholder = 'N/A for ' + term;
-        destInput.disabled = true;
-        destInput.required = false;
+        destInput.placeholder = `Disabled for ${term}`;
       } else {
-        originLabel.textContent = `Origin Port (${term} From)`;
-        destLabel.textContent = `Destination Port (${term} To)`;
-        destInput.disabled = false;
         destInput.placeholder = 'e.g. Mundra, Kandla, Mersin';
-        destInput.required = true;
       }
+    }
+
+    function updateFormProfitPreview() {
+      const qty = parseFloat(document.getElementById('fQty').value) || 0;
+      const rate = parseFloat(document.getElementById('fRate').value) || 0;
+      document.getElementById('fProfitPreview').textContent = fmtUsd(qty * rate);
     }
 
     document.getElementById('newDealForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const commSelect = document.getElementById('fCommodity').value;
+      const commSel = document.getElementById('fCommodity').value;
       const customComm = document.getElementById('fCustomCommodity').value.trim();
-      const finalCommodity = commSelect === 'Manual' ? (customComm || 'Custom Commodity') : commSelect;
+      const commodity = commSel === 'Manual' ? (customComm || 'Manual') : commSel;
       const incoterm = document.getElementById('fIncoterm').value;
+      const qty = parseFloat(document.getElementById('fQty').value) || 0;
+      const rate = parseFloat(document.getElementById('fRate').value) || 0;
 
       const payload = {
         date: document.getElementById('fDate').value,
         dealNo: document.getElementById('fDealNo').value.trim(),
-        commodity: finalCommodity,
+        commodity,
         grade: document.getElementById('fGrade').value.trim(),
         supplier: document.getElementById('fSupplier').value.trim(),
         buyer: document.getElementById('fBuyer').value.trim(),
         source: document.getElementById('fSource').value.trim(),
-        incoterm: incoterm,
+        incoterm,
         originPort: document.getElementById('fOriginPort').value.trim(),
         destPort: (incoterm === 'FOB' || incoterm === 'EXW') ? '' : document.getElementById('fDestPort').value.trim(),
+        qty,
+        rate,
+        profit: qty * rate,
         stage: document.getElementById('fStage').value,
-        commission: parseFloat(document.getElementById('fCommission').value) || 0,
         updatedAt: Date.now()
       };
 
-      const newRef = dealsRef.push();
-      newRef.set(payload)
-        .then(() => {
-          showToast(`Deal ${payload.dealNo} synced across devices`);
-          document.getElementById('newDealForm').reset();
-          document.getElementById('fDate').valueAsDate = new Date();
-          handleFormCommodityChange();
-          handleFormIncotermChange();
-          focusDealOnGlobe(newRef.key);
-        })
-        .catch((err) => showToast('Firebase Error: ' + err.message));
+      const ref = dealsRef.push();
+      ref.set(payload).then(() => {
+        showToast(`Deal ${payload.dealNo} added • Profit ${fmtUsd(payload.profit)}`);
+        document.getElementById('newDealForm').reset();
+        document.getElementById('fDate').valueAsDate = new Date();
+        handleFormCommodityChange();
+        handleFormIncotermChange();
+        updateFormProfitPreview();
+        focusDealOnGlobe(ref.key);
+      }).catch((err) => showToast('Error: ' + err.message));
     });
 
-    /* ================= 4. REAL-TIME LISTENER & INLINE EDITING ================= */
+    /* ================= REAL-TIME DEALS & SAFE EDITING ================= */
     const COMMODITY_PRESETS = ['Bitumen', 'Polymer', 'Sulfur', 'Urea'];
     const STAGES = ['LOI', 'SCO/FCO', 'ICPO', 'SPA/CI', 'INSTRUMENT/TT', 'INSPECTION', 'LOADING', 'COMPLETED'];
     const INCOTERMS = ['FOB', 'CIF', 'CFR', 'EXW'];
 
-    dealsRef.on('value', (snapshot) => {
-      dealsMap = snapshot.val() || {};
+    dealsRef.on('value', (snap) => {
+      dealsMap = snap.val() || {};
       updateKPIs();
-      renderDealsTable();
       updateGlobeRoutes();
+
+      // Avoid wiping out an input while the user is actively typing inside it
+      const active = document.activeElement;
+      const isEditingTableInput = active && active.closest('#dealsTableBody') && active.tagName === 'INPUT';
+      if (!isEditingTableInput) {
+        renderDealsTable();
+      }
     });
 
     function updateKPIs() {
-      const entries = Object.values(dealsMap);
-      let activeCount = 0;
-      let completedCount = 0;
-      let pipelineComm = 0;
-      let closedComm = 0;
-      let executionCount = 0;
+      const list = Object.values(dealsMap);
+      let activeDeals = 0;
+      let activeVol = 0;
+      let activeProfit = 0;
+      let closedProfit = 0;
+      let closedDeals = 0;
+      let execCount = 0;
 
-      entries.forEach((d) => {
-        const comm = parseFloat(d.commission) || 0;
+      list.forEach((d) => {
+        const qty = parseFloat(d.qty) || 0;
+        const rate = parseFloat(d.rate) || 0;
+        const prof = qty * rate;
+
         if (d.stage === 'COMPLETED') {
-          completedCount++;
-          closedComm += comm;
+          closedDeals++;
+          closedProfit += prof;
         } else {
-          activeCount++;
-          pipelineComm += comm;
+          activeDeals++;
+          activeVol += qty;
+          activeProfit += prof;
           if (['INSTRUMENT/TT', 'INSPECTION', 'LOADING'].includes(d.stage)) {
-            executionCount++;
+            execCount++;
           }
         }
       });
 
-      document.getElementById('kpiActive').textContent = activeCount;
-      document.getElementById('kpiTotalSub').textContent = `${entries.length} total logged mandates`;
-      document.getElementById('kpiPipelineComm').textContent = '$' + pipelineComm.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('kpiClosedComm').textContent = '$' + closedComm.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      document.getElementById('kpiCompletedCount').textContent = `${completedCount} deals completed`;
-      document.getElementById('kpiExecution').textContent = executionCount;
+      document.getElementById('kpiActive').textContent = activeDeals;
+      document.getElementById('kpiActiveVolume').textContent = `${activeVol.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MT active`;
+      document.getElementById('kpiActiveProfit').textContent = fmtUsd(activeProfit);
+      document.getElementById('kpiTotalDeals').textContent = `${list.length} total logged deals`;
+      document.getElementById('kpiClosedProfit').textContent = fmtUsd(closedProfit);
+      document.getElementById('kpiClosedCount').textContent = `${closedDeals} completed deals`;
+      document.getElementById('kpiExecution').textContent = execCount;
     }
 
-    function updateField(id, field, value) {
+    function updateField(id, field, rawValue) {
+      const current = dealsMap[id] || {};
       const updates = { updatedAt: Date.now() };
-      if (field === 'commission') {
-        updates[field] = parseFloat(value) || 0;
+
+      if (field === 'qty' || field === 'rate') {
+        const numVal = parseFloat(rawValue) || 0;
+        updates[field] = numVal;
+        const nextQty = field === 'qty' ? numVal : (parseFloat(current.qty) || 0);
+        const nextRate = field === 'rate' ? numVal : (parseFloat(current.rate) || 0);
+        updates.profit = nextQty * nextRate;
       } else {
-        updates[field] = value;
+        updates[field] = rawValue;
       }
 
-      if (field === 'incoterm' && (value === 'FOB' || value === 'EXW')) {
+      if (field === 'incoterm' && (rawValue === 'FOB' || rawValue === 'EXW')) {
         updates.destPort = '';
       }
 
       dealsRef.child(id).update(updates)
-        .then(() => showToast('Updated & synced'))
+        .then(() => {
+          showToast('Synced');
+          renderDealsTable();
+        })
         .catch((err) => showToast('Sync error: ' + err.message));
     }
 
-    function handleRowCommoditySelect(id, selectEl) {
-      if (selectEl.value === '__MANUAL__') {
-        const custom = prompt('Enter custom commodity name:');
+    function handleRowCommodity(id, sel) {
+      if (sel.value === '__MANUAL__') {
+        const custom = prompt('Enter custom commodity:');
         if (custom && custom.trim()) {
           updateField(id, 'commodity', custom.trim());
         } else {
           renderDealsTable();
         }
       } else {
-        updateField(id, 'commodity', selectEl.value);
+        updateField(id, 'commodity', sel.value);
       }
     }
 
     function deleteDeal(id, dealNo) {
-      if (confirm(`Delete deal ${dealNo || id} permanently across all devices?`)) {
-        dealsRef.child(id).remove()
-          .then(() => showToast(`Deal ${dealNo} removed`));
+      if (confirm(`Delete deal ${dealNo || 'this record'}?`)) {
+        dealsRef.child(id).remove().then(() => showToast('Deal deleted'));
       }
     }
 
     function renderDealsTable() {
       const tbody = document.getElementById('dealsTableBody');
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
       const stageFilter = document.getElementById('stageFilter').value;
 
-      const keys = Object.keys(dealsMap).sort((a, b) => (dealsMap[b].updatedAt || 0) - (dealsMap[a].updatedAt || 0));
-
-      const filtered = keys.filter((id) => {
+      const ids = Object.keys(dealsMap).sort((a, b) => (dealsMap[b].updatedAt || 0) - (dealsMap[a].updatedAt || 0));
+      const rows = ids.filter((id) => {
         const d = dealsMap[id];
         if (stageFilter !== 'ALL' && d.stage !== stageFilter) return false;
-        if (!query) return true;
-        const hay = `${d.dealNo} ${d.commodity} ${d.grade} ${d.supplier} ${d.buyer} ${d.source} ${d.originPort} ${d.destPort} ${d.incoterm}`.toLowerCase();
-        return hay.includes(query);
+        if (!q) return true;
+        const blob = `${d.dealNo} ${d.commodity} ${d.grade} ${d.supplier} ${d.buyer} ${d.source} ${d.originPort} ${d.destPort} ${d.incoterm}`.toLowerCase();
+        return blob.includes(q);
       });
 
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="13" style="text-align:center;padding:28px;color:var(--text-muted);">No matching deals found. Use the form above to log a mandate.</td></tr>`;
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:24px;color:var(--text-muted);">No deals match current filter.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = filtered.map((id) => {
+      tbody.innerHTML = rows.map((id) => {
         const d = dealsMap[id];
-        const isCustomComm = d.commodity && !COMMODITY_PRESETS.includes(d.commodity);
         const term = d.incoterm || 'FOB';
-        const isFobLike = term === 'FOB' || term === 'EXW';
+        const isFob = term === 'FOB' || term === 'EXW';
+        const qty = parseFloat(d.qty) || 0;
+        const rate = parseFloat(d.rate) || 0;
+        const profit = qty * rate;
+        const isCustomComm = d.commodity && !COMMODITY_PRESETS.includes(d.commodity);
 
-        const commOptions = [
+        const commHtml = [
           ...COMMODITY_PRESETS.map(c => `<option value="${c}" ${d.commodity === c ? 'selected' : ''}>${c}</option>`),
-          isCustomComm ? `<option value="${escapeHtml(d.commodity)}" selected>${escapeHtml(d.commodity)}</option>` : '',
-          `<option value="__MANUAL__">+ Manual...</option>`
+          isCustomComm ? `<option value="${esc(d.commodity)}" selected>${esc(d.commodity)}</option>` : '',
+          `<option value="__MANUAL__">+ Manual</option>`
         ].join('');
-
-        const termOptions = INCOTERMS.map(t => `<option value="${t}" ${term === t ? 'selected' : ''}>${t}</option>`).join('');
-        const stageOptions = STAGES.map(s => `<option value="${s}" ${d.stage === s ? 'selected' : ''}>${s}</option>`).join('');
 
         return `
           <tr class="${selectedDealId === id ? 'active-route' : ''}" onclick="focusDealOnGlobe('${id}')">
-            <td><input type="date" class="cell-input mono" value="${escapeHtml(d.date || '')}" onchange="updateField('${id}','date',this.value)" /></td>
-            <td><input type="text" class="cell-input mono" value="${escapeHtml(d.dealNo || '')}" onchange="updateField('${id}','dealNo',this.value)" /></td>
+            <td><input type="date" class="cell-input mono" value="${esc(d.date || '')}" onchange="updateField('${id}','date',this.value)" /></td>
+            <td><input type="text" class="cell-input mono" value="${esc(d.dealNo || '')}" onchange="updateField('${id}','dealNo',this.value)" /></td>
+            <td><select class="cell-select" onchange="handleRowCommodity('${id}',this)">${commHtml}</select></td>
+            <td><input type="text" class="cell-input" value="${esc(d.grade || '')}" placeholder="Grade" onchange="updateField('${id}','grade',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${esc(d.supplier || '')}" placeholder="Supplier" onchange="updateField('${id}','supplier',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${esc(d.buyer || '')}" placeholder="Buyer" onchange="updateField('${id}','buyer',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${esc(d.source || '')}" placeholder="Source" onchange="updateField('${id}','source',this.value)" /></td>
             <td>
-              <select class="cell-select" onchange="handleRowCommoditySelect('${id}', this)">
-                ${commOptions}
+              <select class="cell-select mono" onchange="updateField('${id}','incoterm',this.value)">
+                ${INCOTERMS.map(t => `<option value="${t}" ${term === t ? 'selected' : ''}>${t}</option>`).join('')}
               </select>
             </td>
-            <td><input type="text" class="cell-input" value="${escapeHtml(d.grade || '')}" placeholder="Grade" onchange="updateField('${id}','grade',this.value)" /></td>
-            <td><input type="text" class="cell-input" value="${escapeHtml(d.supplier || '')}" placeholder="Supplier" onchange="updateField('${id}','supplier',this.value)" /></td>
-            <td><input type="text" class="cell-input" value="${escapeHtml(d.buyer || '')}" placeholder="Buyer" onchange="updateField('${id}','buyer',this.value)" /></td>
-            <td><input type="text" class="cell-input" value="${escapeHtml(d.source || '')}" placeholder="Source" onchange="updateField('${id}','source',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${esc(d.originPort || '')}" placeholder="From Port" onchange="updateField('${id}','originPort',this.value)" /></td>
+            <td><input type="text" class="cell-input" value="${isFob ? '' : esc(d.destPort || '')}" placeholder="${isFob ? 'N/A' : 'To Port'}" ${isFob ? 'disabled' : ''} onchange="updateField('${id}','destPort',this.value)" /></td>
+            <td><input type="number" step="0.01" min="0" class="cell-input mono" value="${qty}" onchange="updateField('${id}','qty',this.value)" /></td>
+            <td><input type="number" step="0.01" min="0" class="cell-input mono" value="${rate}" onchange="updateField('${id}','rate',this.value)" /></td>
+            <td><span class="profit-pill">${fmtUsd(profit)}</span></td>
             <td>
-              <select class="cell-select incoterm-badge" onchange="updateField('${id}','incoterm',this.value)">
-                ${termOptions}
+              <select class="cell-select stage-select stage-${esc(d.stage || 'LOI')}" onchange="updateField('${id}','stage',this.value)">
+                ${STAGES.map(s => `<option value="${s}" ${d.stage === s ? 'selected' : ''}>${s}</option>`).join('')}
               </select>
             </td>
-            <td><input type="text" class="cell-input" value="${escapeHtml(d.originPort || '')}" placeholder="From Port" onchange="updateField('${id}','originPort',this.value)" /></td>
-            <td><input type="text" class="cell-input" value="${isFobLike ? '' : escapeHtml(d.destPort || '')}" placeholder="${isFobLike ? 'N/A (' + term + ')' : 'To Port'}" ${isFobLike ? 'disabled' : ''} onchange="updateField('${id}','destPort',this.value)" /></td>
-            <td>
-              <select class="cell-select stage-select stage-${escapeHtml(d.stage || 'LOI')}" onchange="updateField('${id}','stage',this.value)">
-                ${stageOptions}
-              </select>
-            </td>
-            <td><input type="number" step="0.01" class="cell-input mono" value="${d.commission ?? 0}" onchange="updateField('${id}','commission',this.value)" /></td>
-            <td>
-              <div class="row-actions" onclick="event.stopPropagation()">
-                <button class="icon-btn" title="Locate on 3D Globe" onclick="focusDealOnGlobe('${id}')">Globe</button>
-                <button class="icon-btn del" title="Delete Deal" onclick="deleteDeal('${id}','${escapeHtml(d.dealNo || '')}')">✕</button>
-              </div>
+            <td onclick="event.stopPropagation()">
+              <button class="icon-btn" title="Focus Globe" onclick="focusDealOnGlobe('${id}')">Globe</button>
+              <button class="icon-btn del" title="Delete" onclick="deleteDeal('${id}','${esc(d.dealNo || '')}')">✕</button>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
+    function esc(v) {
+      return String(v).replace(/[&<>"']/g, (c) => ({
         '&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-      }[m]));
+      }[c]));
     }
 
-    /* ================= 5. SYNCED NOTES SECTION ================= */
+    /* ================= NOTES SYNC ================= */
     const notesArea = document.getElementById('deskNotes');
     const notesStatus = document.getElementById('notesStatus');
-    let isTypingNotes = false;
-    let notesSaveTimeout = null;
+    let typingNotes = false;
+    let notesTimer = null;
 
     notesRef.on('value', (snap) => {
-      if (!isTypingNotes) {
+      if (!typingNotes) {
         const data = snap.val();
         notesArea.value = (data && data.text) ? data.text : '';
         if (data && data.updatedAt) {
-          notesStatus.textContent = 'Last synced: ' + new Date(data.updatedAt).toLocaleTimeString();
+          notesStatus.textContent = 'Synced: ' + new Date(data.updatedAt).toLocaleTimeString();
         }
       }
     });
 
     notesArea.addEventListener('input', () => {
-      isTypingNotes = true;
-      notesStatus.textContent = 'Saving changes...';
-      clearTimeout(notesSaveTimeout);
-      notesSaveTimeout = setTimeout(saveNotesNow, 800);
+      typingNotes = true;
+      notesStatus.textContent = 'Saving...';
+      clearTimeout(notesTimer);
+      notesTimer = setTimeout(saveNotesNow, 750);
     });
 
     function saveNotesNow() {
-      clearTimeout(notesSaveTimeout);
-      notesRef.set({
-        text: notesArea.value,
-        updatedAt: Date.now()
-      }).then(() => {
-        isTypingNotes = false;
+      clearTimeout(notesTimer);
+      notesRef.set({ text: notesArea.value, updatedAt: Date.now() }).then(() => {
+        typingNotes = false;
         notesStatus.textContent = 'Synced at ' + new Date().toLocaleTimeString();
       });
     }
 
-    /* ================= 6. MARITIME PORT GEOCODING ENGINE ================= */
+    /* ================= PORT COORDINATES & 3D GLOBE ================= */
     const PORT_COORDS = {
-      // Iran & Persian Gulf
       'bandar abbas': [27.1832, 56.2666],
-      'bnd': [27.1832, 56.2666],
       'shahid rajaee': [27.1100, 56.0600],
       'imam khomeini': [30.4333, 49.0833],
-      'bik': [30.4333, 49.0833],
       'assaluyeh': [27.4761, 52.6075],
-      'pars': [27.4761, 52.6075],
       'chabahar': [25.2919, 60.6430],
       'bushehr': [28.9234, 50.8203],
-      'kharg': [29.2333, 50.3167],
       'iran': [32.4279, 53.6880],
       'tehran': [35.6892, 51.3890],
-      'amol': [36.4696, 52.3507],
-      // UAE & Oman & Gulf
       'jebel ali': [24.9857, 55.0273],
       'dubai': [25.2048, 55.2708],
       'uae': [24.4539, 54.3773],
       'fujairah': [25.1288, 56.3265],
-      'hamriyah': [25.4611, 55.4950],
-      'sharjah': [25.3463, 55.4209],
       'sohar': [24.3461, 56.7075],
       'salalah': [17.0194, 54.1108],
-      'sur': [22.5667, 59.5289],
       'oman': [21.4735, 55.9754],
       'basra': [30.5085, 47.7804],
       'umm qasr': [30.0361, 47.9197],
       'iraq': [33.2232, 43.6793],
-      'jubail': [27.0046, 49.6460],
-      'dammam': [26.4207, 50.0888],
-      'saudi': [23.8859, 45.0792],
-      'ras laffan': [25.9181, 51.5450],
-      'qatar': [25.3548, 51.1839],
-      // South Asia
       'mundra': [22.8394, 69.7250],
       'kandla': [23.0333, 70.2167],
-      'deendayal': [23.0333, 70.2167],
       'hazira': [21.1167, 72.6500],
       'mumbai': [18.9490, 72.8355],
       'nhava sheva': [18.9499, 72.9512],
-      'jnpt': [18.9499, 72.9512],
       'mangalore': [12.9141, 74.8560],
       'cochin': [9.9312, 76.2673],
       'chennai': [13.0827, 80.2707],
       'visakhapatnam': [17.6868, 83.2185],
-      'vizag': [17.6868, 83.2185],
       'paradip': [20.3166, 86.6114],
       'haldia': [22.0667, 88.0698],
-      'kolkata': [22.5726, 88.3639],
       'india': [20.5937, 78.9629],
-      'colombo': [6.9271, 79.8612],
-      'sri lanka': [7.8731, 80.7718],
-      'chittagong': [22.3569, 91.7832],
-      'karachi': [24.8607, 67.0011],
-      // Caspian, Black Sea, Turkey & Europe
       'baku': [40.4093, 49.8671],
-      'azerbaijan': [40.1431, 47.5769],
       'poti': [42.1461, 41.6719],
-      'batumi': [41.6168, 41.6367],
-      'georgia': [42.3154, 43.3569],
-      'novorossiysk': [44.7235, 37.7687],
-      'russia': [55.7558, 37.6173],
       'mersin': [36.8121, 34.6415],
       'istanbul': [41.0082, 28.9784],
-      'izmir': [38.4237, 27.1428],
       'turkey': [38.9637, 35.2433],
       'rotterdam': [51.9244, 4.4777],
-      'antwerp': [51.2194, 4.4025],
-      'hamburg': [53.5511, 9.9937],
-      'constanta': [44.1598, 28.6348],
-      // East Asia & Africa & Americas
       'qingdao': [36.0671, 120.3826],
       'shanghai': [31.2304, 121.4737],
       'ningbo': [29.8683, 121.5440],
-      'tianjin': [39.0842, 117.2010],
       'china': [35.8617, 104.1954],
       'singapore': [1.3521, 103.8198],
-      'port klang': [3.0319, 101.3685],
       'mombasa': [-4.0435, 39.6682],
-      'dar es salaam': [-6.7924, 39.2083],
-      'durban': [-29.8587, 31.0218],
-      'alexandria': [31.2001, 29.9187],
-      'houston': [29.7604, -95.3698],
-      'santos': [-23.9608, -46.3336]
+      'houston': [29.7604, -95.3698]
     };
 
-    function resolveCoords(placeName, fallbackSource) {
-      const candidates = [placeName, fallbackSource].filter(Boolean);
-      for (const raw of candidates) {
+    function resolveCoords(place, fallback) {
+      for (const raw of [place, fallback].filter(Boolean)) {
         const key = raw.toLowerCase().trim();
-        if (PORT_COORDS[key]) return { lat: PORT_COORDS[key][0], lng: PORT_COORDS[key][1], label: raw };
-        for (const [k, coords] of Object.entries(PORT_COORDS)) {
-          if (key.includes(k) || k.includes(key)) {
-            return { lat: coords[0], lng: coords[1], label: raw };
-          }
+        if (PORT_COORDS[key]) return { lat: PORT_COORDS[key][0], lng: PORT_COORDS[key][1] };
+        for (const [k, c] of Object.entries(PORT_COORDS)) {
+          if (key.includes(k) || k.includes(key)) return { lat: c[0], lng: c[1] };
         }
       }
       return null;
     }
 
-    /* ================= 7. 3D DAY/NIGHT SATELLITE GLOBE ================= */
     let globeInstance = null;
     let dayNightShaderMat = null;
 
     function getSunPosition() {
       const now = new Date();
-      const startOfYear = new Date(Date.UTC(now.getUTCFullYear(), 0, 0));
-      const diff = now - startOfYear;
-      const dayOfYear = Math.floor(diff / 86400000);
-
-      // Solar declination (degrees)
-      const declination = 23.44 * Math.sin(((2 * Math.PI) / 365) * (dayOfYear - 81));
-
-      // Subsolar longitude based on UTC hours
-      const utcHours = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600;
-      let subsolarLng = (12 - utcHours) * 15;
-      if (subsolarLng > 180) subsolarLng -= 360;
-      if (subsolarLng < -180) subsolarLng += 360;
-
-      return { lat: declination, lng: subsolarLng };
+      const start = new Date(Date.UTC(now.getUTCFullYear(), 0, 0));
+      const doy = Math.floor((now - start) / 86400000);
+      const decl = 23.44 * Math.sin(((2 * Math.PI) / 365) * (doy - 81));
+      const utcHrs = now.getUTCHours() + now.getUTCMinutes() / 60 + now.getUTCSeconds() / 3600;
+      let lng = (12 - utcHrs) * 15;
+      if (lng > 180) lng -= 360;
+      if (lng < -180) lng += 360;
+      return { lat: decl, lng };
     }
 
     function initEarthGlobe() {
-      const container = document.getElementById('earthGlobe');
+      const el = document.getElementById('earthGlobe');
       if (typeof THREE === 'undefined' || typeof Globe === 'undefined') {
-        container.innerHTML = '<div style="color:#E2E8F0;padding:24px;font-size:13px;">3D Globe assets unavailable. Deal desk and live sync remain active.</div>';
+        el.innerHTML = '<div style="padding:24px;color:#94A3B8;font-size:13px;">3D Globe library unavailable. Table and Firebase sync are active.</div>';
         return;
       }
 
-      const dayUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg';
-      const nightUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg';
-      const bumpUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png';
-
       const loader = new THREE.TextureLoader();
       Promise.all([
-        loader.loadAsync(dayUrl),
-        loader.loadAsync(nightUrl),
-        loader.loadAsync(bumpUrl)
+        loader.loadAsync('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg'),
+        loader.loadAsync('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg'),
+        loader.loadAsync('https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png')
       ]).then(([dayTex, nightTex, bumpTex]) => {
         const sun = getSunPosition();
-
         dayNightShaderMat = new THREE.ShaderMaterial({
           uniforms: {
             dayTexture: { value: dayTex },
@@ -1476,16 +1410,10 @@
             uniform vec2 sunPosition;
             varying vec2 vUv;
             varying vec3 vWorldNormal;
-
             void main() {
               float lngRad = radians(sunPosition.x);
               float latRad = radians(sunPosition.y);
-              vec3 sunDir = normalize(vec3(
-                cos(latRad) * sin(lngRad),
-                sin(latRad),
-                cos(latRad) * cos(lngRad)
-              ));
-
+              vec3 sunDir = normalize(vec3(cos(latRad) * sin(lngRad), sin(latRad), cos(latRad) * cos(lngRad)));
               float intensity = dot(normalize(vWorldNormal), sunDir);
               vec4 dayColor = texture2D(dayTexture, vUv);
               vec4 nightColor = texture2D(nightTexture, vUv) * 1.45;
@@ -1495,51 +1423,28 @@
           `
         });
 
-        globeInstance = Globe()(container)
-          .width(container.clientWidth)
-          .height(container.clientHeight)
+        globeInstance = Globe()(el)
+          .width(el.clientWidth)
+          .height(el.clientHeight)
           .globeMaterial(dayNightShaderMat)
-          .bumpImageUrl(bumpUrl)
+          .bumpImageUrl(bumpTex)
           .backgroundColor('rgba(0,0,0,0)')
           .showAtmosphere(true)
           .atmosphereColor('#38BDF8')
-          .atmosphereAltitude(0.16)
-          // Points (FOB & CIF Ports)
-          .pointLat('lat')
-          .pointLng('lng')
-          .pointColor('color')
-          .pointAltitude(0.025)
-          .pointRadius('radius')
-          .pointLabel('label')
-          // Rings (Pulsing Beacons)
-          .ringLat('lat')
-          .ringLng('lng')
-          .ringColor('color')
-          .ringMaxRadius(4.2)
-          .ringPropagationSpeed(2.2)
-          .ringRepeatPeriod(1100)
-          // Arcs (CIF / CFR Maritime Routes)
-          .arcStartLat('startLat')
-          .arcStartLng('startLng')
-          .arcEndLat('endLat')
-          .arcEndLng('endLng')
+          .atmosphereAltitude(0.15)
+          .pointLat('lat').pointLng('lng').pointColor('color').pointAltitude(0.025).pointRadius('radius').pointLabel('label')
+          .ringLat('lat').ringLng('lng').ringColor('color').ringMaxRadius(4.0).ringPropagationSpeed(2.2).ringRepeatPeriod(1100)
+          .arcStartLat('startLat').arcStartLng('startLng').arcEndLat('endLat').arcEndLng('endLng')
           .arcColor(() => ['#F59E0B', '#38BDF8', '#10B981'])
-          .arcDashLength(0.45)
-          .arcDashGap(0.22)
-          .arcDashAnimateTime(2200)
-          .arcStroke(0.85)
-          .arcLabel('label');
+          .arcDashLength(0.45).arcDashGap(0.22).arcDashAnimateTime(2200).arcStroke(0.85).arcLabel('label');
 
         globeInstance.controls().autoRotate = true;
-        globeInstance.controls().autoRotateSpeed = 0.65;
+        globeInstance.controls().autoRotateSpeed = 0.6;
         globeInstance.controls().enableDamping = true;
-
-        // Focus Middle East / Indian Ocean corridor initially
-        globeInstance.pointOfView({ lat: 24.5, lng: 58.0, altitude: 2.05 }, 800);
+        globeInstance.pointOfView({ lat: 24.5, lng: 58.0, altitude: 2.05 }, 700);
 
         updateGlobeRoutes();
 
-        // Update real-time solar terminator every 30s
         setInterval(() => {
           if (dayNightShaderMat) {
             const s = getSunPosition();
@@ -1548,129 +1453,80 @@
         }, 30000);
 
         window.addEventListener('resize', () => {
-          if (globeInstance && container) {
-            globeInstance.width(container.clientWidth);
-            globeInstance.height(container.clientHeight);
-          }
+          if (globeInstance && el) globeInstance.width(el.clientWidth).height(el.clientHeight);
         });
-      }).catch((err) => {
-        console.error('Globe texture load error:', err);
-      });
+      }).catch((e) => console.error('Globe error:', e));
     }
 
     function updateGlobeRoutes() {
       if (!globeInstance) return;
-
       const points = [];
       const rings = [];
       const arcs = [];
-      let routeCount = 0;
+      let mapped = 0;
 
-      Object.entries(dealsMap).forEach(([id, d]) => {
+      Object.values(dealsMap).forEach((d) => {
         const term = d.incoterm || 'FOB';
         const origin = resolveCoords(d.originPort, d.source);
-        const isCifLike = (term === 'CIF' || term === 'CFR');
-        const dest = isCifLike ? resolveCoords(d.destPort, '') : null;
+        const isCif = term === 'CIF' || term === 'CFR';
+        const dest = isCif ? resolveCoords(d.destPort, '') : null;
 
         if (origin) {
-          routeCount++;
-          const originTitle = `
-            <div style="background:#0F172A;color:#fff;padding:8px 11px;border-radius:8px;border:1px solid #B48A3E;font-family:Inter,sans-serif;font-size:12px;">
-              <strong style="color:#F59E0B;">${escapeHtml(d.dealNo || 'Deal')} • ${escapeHtml(term)}</strong><br/>
-              ${escapeHtml(d.commodity || '')} ${escapeHtml(d.grade || '')}<br/>
-              Loading: <b>${escapeHtml(d.originPort || d.source)}</b><br/>
-              Stage: <span style="color:#38BDF8;">${escapeHtml(d.stage || '')}</span>
-            </div>
-          `;
-          points.push({
-            lat: origin.lat,
-            lng: origin.lng,
-            color: '#F59E0B',
-            radius: 0.45,
-            label: originTitle
-          });
-          rings.push({
-            lat: origin.lat,
-            lng: origin.lng,
-            color: () => 'rgba(245, 158, 11, 0.75)'
-          });
+          mapped++;
+          const tip = `<div style="background:#060E1E;color:#fff;padding:7px 10px;border-radius:7px;border:1px solid #D4AF37;font-size:12px;">
+            <strong style="color:#D4AF37;">${esc(d.dealNo || 'Deal')} • ${esc(term)}</strong><br/>
+            ${esc(d.commodity || '')} (${esc(d.qty || 0)} MT)<br/>
+            From: <b>${esc(d.originPort || d.source)}</b><br/>
+            Profit: <span style="color:#10B981;">${fmtUsd(computeProfit(d))}</span>
+          </div>`;
+          points.push({ lat: origin.lat, lng: origin.lng, color: '#F59E0B', radius: 0.45, label: tip });
+          rings.push({ lat: origin.lat, lng: origin.lng, color: () => 'rgba(245, 158, 11, 0.75)' });
         }
 
-        if (origin && dest && isCifLike) {
-          const routeTitle = `
-            <div style="background:#0F172A;color:#fff;padding:8px 11px;border-radius:8px;border:1px solid #10B981;font-family:Inter,sans-serif;font-size:12px;">
-              <strong style="color:#10B981;">${escapeHtml(d.dealNo || 'Deal')} • ${escapeHtml(term)} ROUTE</strong><br/>
-              ${escapeHtml(d.commodity || '')} ${escapeHtml(d.grade || '')}<br/>
-              ${escapeHtml(d.originPort)} → <b>${escapeHtml(d.destPort)}</b><br/>
-              Stage: <span style="color:#F59E0B;">${escapeHtml(d.stage || '')}</span>
-            </div>
-          `;
-          points.push({
-            lat: dest.lat,
-            lng: dest.lng,
-            color: '#10B981',
-            radius: 0.45,
-            label: routeTitle
-          });
-          rings.push({
-            lat: dest.lat,
-            lng: dest.lng,
-            color: () => 'rgba(16, 185, 129, 0.75)'
-          });
-          arcs.push({
-            startLat: origin.lat,
-            startLng: origin.lng,
-            endLat: dest.lat,
-            endLng: dest.lng,
-            label: routeTitle
-          });
+        if (origin && dest && isCif) {
+          const arcTip = `<div style="background:#060E1E;color:#fff;padding:7px 10px;border-radius:7px;border:1px solid #10B981;font-size:12px;">
+            <strong style="color:#10B981;">${esc(d.dealNo || 'Deal')} • ${esc(term)}</strong><br/>
+            ${esc(d.originPort)} → <b>${esc(d.destPort)}</b><br/>
+            ${esc(d.commodity || '')} • ${esc(d.qty || 0)} MT
+          </div>`;
+          points.push({ lat: dest.lat, lng: dest.lng, color: '#10B981', radius: 0.45, label: arcTip });
+          rings.push({ lat: dest.lat, lng: dest.lng, color: () => 'rgba(16, 185, 129, 0.75)' });
+          arcs.push({ startLat: origin.lat, startLng: origin.lng, endLat: dest.lat, endLng: dest.lng, label: arcTip });
         }
       });
 
-      globeInstance.pointsData(points);
-      globeInstance.ringsData(rings);
-      globeInstance.arcsData(arcs);
-      document.getElementById('activePinsLabel').textContent = `${routeCount} MAPPED DEALS • ${arcs.length} CIF ARCS`;
+      globeInstance.pointsData(points).ringsData(rings).arcsData(arcs);
+      document.getElementById('activePinsLabel').textContent = `${mapped} MAPPED DEALS • ${arcs.length} CIF ARCS`;
     }
 
     function focusDealOnGlobe(id) {
       selectedDealId = id;
       const d = dealsMap[id];
       if (!d || !globeInstance) return;
-
       const origin = resolveCoords(d.originPort, d.source);
       const dest = (d.incoterm === 'CIF' || d.incoterm === 'CFR') ? resolveCoords(d.destPort, '') : null;
 
       if (origin && dest) {
-        const midLat = (origin.lat + dest.lat) / 2;
-        const midLng = (origin.lng + dest.lng) / 2;
-        globeInstance.pointOfView({ lat: midLat, lng: midLng, altitude: 1.65 }, 900);
+        globeInstance.pointOfView({ lat: (origin.lat + dest.lat) / 2, lng: (origin.lng + dest.lng) / 2, altitude: 1.65 }, 850);
       } else if (origin) {
-        globeInstance.pointOfView({ lat: origin.lat, lng: origin.lng, altitude: 1.45 }, 900);
+        globeInstance.pointOfView({ lat: origin.lat, lng: origin.lng, altitude: 1.45 }, 850);
       }
     }
 
     function toggleGlobeSpin() {
       if (!globeInstance) return;
-      const ctrl = globeInstance.controls();
-      ctrl.autoRotate = !ctrl.autoRotate;
-      document.getElementById('toggleSpinBtn').textContent = ctrl.autoRotate ? 'Pause Spin' : 'Resume Spin';
+      const c = globeInstance.controls();
+      c.autoRotate = !c.autoRotate;
+      document.getElementById('toggleSpinBtn').textContent = c.autoRotate ? 'Pause Spin' : 'Resume Spin';
     }
 
     function resetGlobeView() {
       if (!globeInstance) return;
       selectedDealId = null;
-      globeInstance.pointOfView({ lat: 24.5, lng: 58.0, altitude: 2.05 }, 900);
+      globeInstance.pointOfView({ lat: 24.5, lng: 58.0, altitude: 2.05 }, 850);
     }
 
-    // Initialize 3D Globe on load
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        initEarthGlobe();
-      } catch (err) {
-        console.error('Globe init error:', err);
-      }
-    });
+    window.addEventListener('DOMContentLoaded', initEarthGlobe);
   </script>
 </body>
 </html>
