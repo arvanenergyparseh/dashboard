@@ -60,130 +60,6 @@
       overflow-x: hidden;
     }
 
-    /* ================= SECURITY GATE ================= */
-    #pinGate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 55%, #E2E8F0 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-
-    #pinGate.unlocked {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--gold-border);
-      box-shadow: var(--shadow-float);
-      border-radius: 22px;
-      padding: 40px 34px;
-      width: 100%;
-      max-width: 410px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .gate-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #0F172A, #B48A3E, #0F172A);
-    }
-
-    .gate-logo {
-      width: 78px;
-      height: 78px;
-      object-fit: cover;
-      border-radius: 16px;
-      border: 1px solid var(--gold-border);
-      margin: 0 auto 16px;
-      box-shadow: 0 6px 18px rgba(180, 138, 62, 0.18);
-    }
-
-    .gate-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--navy-primary);
-      margin-bottom: 4px;
-    }
-
-    .gate-sub {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--gold-accent);
-      font-weight: 600;
-      margin-bottom: 26px;
-    }
-
-    .pin-input {
-      width: 100%;
-      padding: 14px 16px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.25rem;
-      letter-spacing: 0.35em;
-      text-align: center;
-      border: 1.5px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      background: var(--bg-subtle);
-      color: var(--navy-primary);
-      outline: none;
-      transition: all 0.2s;
-      margin-bottom: 14px;
-    }
-
-    .pin-input:focus {
-      border-color: var(--gold-accent);
-      background: #FFFFFF;
-      box-shadow: 0 0 0 4px rgba(180, 138, 62, 0.12);
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 13px 20px;
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
-      color: #FFFFFF;
-      border: 1px solid #0F172A;
-      border-radius: var(--radius-md);
-      font-weight: 600;
-      font-size: 0.9rem;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #1E293B 0%, #B48A3E 160%);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
-    }
-
-    .gate-error {
-      color: var(--rose);
-      font-size: 0.8rem;
-      min-height: 20px;
-      margin-top: 10px;
-      font-weight: 500;
-    }
-
     /* ================= TOP HEADER ================= */
     .topbar {
       position: sticky;
@@ -875,20 +751,6 @@
 </head>
 <body>
 
-  <!-- ================= PIN SECURITY GATE ================= -->
-  <div id="pinGate">
-    <div class="gate-card">
-      <img src="arvan.jpg" alt="Arvan Energy Parseh" class="gate-logo" onerror="this.src='https://placehold.co/120x120/0F172A/B48A3E?text=AEP'" />
-      <div class="gate-title">ARVAN ENERGY PARSEH</div>
-      <div class="gate-sub">Executive Business Desk</div>
-      <form id="pinForm">
-        <input type="password" id="pinInput" class="pin-input" placeholder="••••••••" maxlength="12" inputmode="numeric" autocomplete="off" autofocus />
-        <button type="submit" class="btn-primary">AUTHENTICATE TERMINAL</button>
-      </form>
-      <div id="gateError" class="gate-error"></div>
-    </div>
-  </div>
-
   <!-- ================= TOP HEADER ================= -->
   <header class="topbar">
     <div class="topbar-inner">
@@ -908,7 +770,6 @@
           <span class="pulse-dot"></span>
           <span id="syncText">LIVE SYNC • FIREBASE</span>
         </div>
-        <button class="hud-btn" onclick="lockDesk()" title="Lock Terminal">Lock</button>
       </div>
     </div>
   </header>
@@ -1140,38 +1001,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    /* ================= 1. PIN ACCESS GATE ================= */
-    const ACCESS_PIN = 'RIMO';
-    const pinGate = document.getElementById('pinGate');
-    const pinForm = document.getElementById('pinForm');
-    const pinInput = document.getElementById('pinInput');
-    const gateError = document.getElementById('gateError');
-
-    if (sessionStorage.getItem('arvan_desk_auth') === 'true') {
-      pinGate.classList.add('unlocked');
-    }
-
-    pinForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (pinInput.value.trim() === ACCESS_PIN) {
-        sessionStorage.setItem('arvan_desk_auth', 'true');
-        pinGate.classList.add('unlocked');
-        pinInput.value = '';
-        gateError.textContent = '';
-      } else {
-        gateError.textContent = 'Invalid Access PIN. Please verify and retry.';
-        pinInput.value = '';
-        pinInput.focus();
-      }
-    });
-
-    function lockDesk() {
-      sessionStorage.removeItem('arvan_desk_auth');
-      pinGate.classList.remove('unlocked');
-      setTimeout(() => pinInput.focus(), 150);
-    }
-
-    /* ================= 2. MULTI-TIMEZONE CLOCKS ================= */
+    /* ================= 1. MULTI-TIMEZONE CLOCKS ================= */
     function updateClocks() {
       const now = new Date();
       const fmt = (tz) => new Intl.DateTimeFormat('en-GB', {
@@ -1190,7 +1020,7 @@
     setInterval(updateClocks, 1000);
     updateClocks();
 
-    /* ================= 3. FIREBASE REALTIME DB INIT ================= */
+    /* ================= 2. FIREBASE REALTIME DB INIT ================= */
     const firebaseConfig = {
       databaseURL: "https://arvandashboard-default-rtdb.firebaseio.com/"
     };
@@ -1224,7 +1054,7 @@
       window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    /* ================= 4. FORM CONTROLS & INCOTERM LOGIC ================= */
+    /* ================= 3. FORM CONTROLS & INCOTERM LOGIC ================= */
     document.getElementById('fDate').valueAsDate = new Date();
 
     function handleFormCommodityChange() {
@@ -1291,7 +1121,7 @@
         .catch((err) => showToast('Firebase Error: ' + err.message));
     });
 
-    /* ================= 5. REAL-TIME LISTENER & INLINE EDITING ================= */
+    /* ================= 4. REAL-TIME LISTENER & INLINE EDITING ================= */
     const COMMODITY_PRESETS = ['Bitumen', 'Polymer', 'Sulfur', 'Urea'];
     const STAGES = ['LOI', 'SCO/FCO', 'ICPO', 'SPA/CI', 'INSTRUMENT/TT', 'INSPECTION', 'LOADING', 'COMPLETED'];
     const INCOTERMS = ['FOB', 'CIF', 'CFR', 'EXW'];
@@ -1448,7 +1278,7 @@
       }[m]));
     }
 
-    /* ================= 6. SYNCED NOTES SECTION ================= */
+    /* ================= 5. SYNCED NOTES SECTION ================= */
     const notesArea = document.getElementById('deskNotes');
     const notesStatus = document.getElementById('notesStatus');
     let isTypingNotes = false;
@@ -1482,7 +1312,7 @@
       });
     }
 
-    /* ================= 7. MARITIME PORT GEOCODING ENGINE ================= */
+    /* ================= 6. MARITIME PORT GEOCODING ENGINE ================= */
     const PORT_COORDS = {
       // Iran & Persian Gulf
       'bandar abbas': [27.1832, 56.2666],
@@ -1584,7 +1414,7 @@
       return null;
     }
 
-    /* ================= 8. 3D DAY/NIGHT SATELLITE GLOBE ================= */
+    /* ================= 7. 3D DAY/NIGHT SATELLITE GLOBE ================= */
     let globeInstance = null;
     let dayNightShaderMat = null;
 
@@ -1608,6 +1438,11 @@
 
     function initEarthGlobe() {
       const container = document.getElementById('earthGlobe');
+      if (typeof THREE === 'undefined' || typeof Globe === 'undefined') {
+        container.innerHTML = '<div style="color:#E2E8F0;padding:24px;font-size:13px;">3D Globe assets unavailable. Deal desk and live sync remain active.</div>';
+        return;
+      }
+
       const dayUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-blue-marble.jpg';
       const nightUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-night.jpg';
       const bumpUrl = 'https://cdn.jsdelivr.net/npm/three-globe/example/img/earth-topology.png';
@@ -1645,7 +1480,6 @@
             void main() {
               float lngRad = radians(sunPosition.x);
               float latRad = radians(sunPosition.y);
-              // Match ThreeGlobe spherical mapping
               vec3 sunDir = normalize(vec3(
                 cos(latRad) * sin(lngRad),
                 sin(latRad),
@@ -1719,6 +1553,8 @@
             globeInstance.height(container.clientHeight);
           }
         });
+      }).catch((err) => {
+        console.error('Globe texture load error:', err);
       });
     }
 
@@ -1828,7 +1664,13 @@
     }
 
     // Initialize 3D Globe on load
-    window.addEventListener('DOMContentLoaded', initEarthGlobe);
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        initEarthGlobe();
+      } catch (err) {
+        console.error('Globe init error:', err);
+      }
+    });
   </script>
 </body>
 </html>
